@@ -1,0 +1,67 @@
+/* Pixelote motion kit: animación en cada cosa */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:60;background:linear-gradient(90deg,var(--acc),var(--acc2,var(--acc)))}
+/* reveal: solo se esconde si el JS corre */
+.mo .rv{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .9s var(--ease),transform 1s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--d,0)*75ms)}
+.mo .rv[data-rv=left]{transform:translateX(-46px)}
+.mo .rv[data-rv=right]{transform:translateX(46px)}
+.mo .rv[data-rv=zoom]{transform:scale(.86)}
+.mo .rv[data-rv=flip]{transform:perspective(800px) rotateX(38deg) translateY(30px);transform-origin:50% 0}
+.mo .rv[data-rv=pop]{transform:scale(.6);transition-timing-function:var(--ease),var(--spring),var(--ease)}
+.mo .rv.in{opacity:1;transform:none;filter:none}
+/* texto que entra letra por letra */
+.sw{display:inline-block;white-space:nowrap}
+.sl{display:inline-block}
+.mo [data-split] .sl{opacity:0;transform:translateY(.7em) rotate(8deg);filter:blur(6px);transition:opacity .6s var(--ease),transform .8s var(--spring),filter .6s var(--ease);transition-delay:calc(var(--i)*28ms + var(--d0,0ms))}
+.mo [data-split].in .sl{opacity:1;transform:none;filter:none}
+/* idle loops */
+@keyframes pxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pxSpin{to{transform:rotate(360deg)}}
+@keyframes pxPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.85}}
+@keyframes pxShine{0%{transform:translateX(-120%) skewX(-20deg)}55%,100%{transform:translateX(260%) skewX(-20deg)}}
+@keyframes pxGrad{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes pxBlink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes pxRing{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+@keyframes pxWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes pxBump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes pxDraw{to{stroke-dashoffset:0}}
+.float{animation:pxFloat 4.5s ease-in-out infinite}
+.float.d2{animation-delay:-1.5s}.float.d3{animation-delay:-3s}
+.spin-slow{animation:pxSpin 18s linear infinite}
+.pulse{animation:pxPulse 2.4s ease-in-out infinite}
+.blink{animation:pxBlink 1.4s ease-in-out infinite}
+.gtext{background:linear-gradient(90deg,var(--acc),var(--acc2,#ffd166),var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pxGrad 4s linear infinite}
+.shine{position:relative;overflow:hidden;isolation:isolate}
+.shine::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:pxShine 3.6s ease-in-out infinite;pointer-events:none;z-index:1}
+.bump{animation:pxBump .45s var(--spring)}
+.wig:hover .wi,.wig:focus-visible .wi{animation:pxWiggle .5s ease}
+.live{position:relative;display:inline-block;width:9px;height:9px;border-radius:50%;background:#2fd27a;vertical-align:middle}
+.live::after{content:"";position:absolute;inset:0;border-radius:50%;background:#2fd27a;animation:pxRing 1.8s ease-out infinite}
+/* tarjeta con luz que sigue el cursor */
+.spot{position:relative;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%)}
+.spot:hover::before{opacity:1}
+/* borde que gira */
+@property --ga{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes pxGa{to{--ga:360deg}}
+.gborder{position:relative;isolation:isolate}
+.gborder::after{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-2;background:conic-gradient(from var(--ga),var(--acc),var(--acc2,#ffd166),transparent 40%,var(--acc));animation:pxGa 4s linear infinite}
+/* botones */
+.mag{transition:transform .35s var(--spring)}
+.rip{position:relative;overflow:hidden}
+.rip i.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:pxRip .6s ease-out forwards;pointer-events:none}
+@keyframes pxRip{to{transform:scale(1);opacity:0}}
+/* marquee */
+.mq{overflow:hidden;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq>div{display:inline-flex;gap:2.2rem;padding-right:2.2rem;animation:pxMq 26s linear infinite}
+.mq.rev>div{animation-direction:reverse}
+@keyframes pxMq{to{transform:translateX(-50%)}}
+.mq:hover>div{animation-play-state:paused}
+/* línea svg que se dibuja */
+.mo .draw path,.mo .draw line,.mo .draw circle,.mo .draw polyline{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600)}
+.mo .draw.in path,.mo .draw.in line,.mo .draw.in circle,.mo .draw.in polyline{animation:pxDraw 1.8s var(--ease) forwards}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .mo .rv,.mo [data-split] .sl{opacity:1!important;transform:none!important;filter:none!important}
+}

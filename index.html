@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixelote Studio</title>
+<meta name="claude:search" content="Pixelote Studio estudio de reels páginas web apps web diseño 3D para negocios México">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motion.css">
+<style>
+:root{color-scheme:light dark;--bg0:light-dark(#fbf6f3,#09080b);--ink:light-dark(#151214,#f6f2f3);--soft:light-dark(#625a5d,#b4abae);--card:light-dark(rgba(255,255,255,.72),rgba(24,20,23,.62));--line:light-dark(rgba(20,10,12,.1),rgba(255,255,255,.09));--acc:#ff2e3b;--acc2:#ffc23d;--bgA:light-dark(#ff6b6b,#ff2e3b);--bgB:light-dark(#ffd27a,#ff9e1f);--bgC:light-dark(#c9b6ff,#6a2bff);--dot:light-dark(#ff2e3b,#ffffff);--glass:light-dark(rgba(255,255,255,.6),rgba(14,12,15,.55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg0);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+section{padding-block:clamp(56px,8vw,120px);position:relative}
+/* nav */
+nav{position:sticky;top:0;z-index:50;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+.scrolled nav{background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:-.4px;text-decoration:none}
+.logo .px{display:grid;grid-template-columns:repeat(3,7px);gap:2px}
+.logo .px i{width:7px;height:7px;border-radius:2px;background:var(--acc);animation:pxPulse 2.4s ease-in-out infinite;animation-delay:calc(var(--k)*-.3s)}
+.logo .px i.o{background:transparent;animation:none}.logo .px i.g{background:var(--acc2)}
+nav .links{display:flex;gap:6px;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;padding:8px 12px;border-radius:99px;position:relative}
+nav .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav .links a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer;background:var(--acc);color:#fff;box-shadow:0 12px 30px -10px color-mix(in srgb,var(--acc) 80%,transparent);font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.btn svg{transition:transform .3s var(--spring)}.btn:hover svg{transform:translateX(4px)}
+/* hero */
+.hero{padding-top:clamp(20px,4vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:14px;backdrop-filter:blur(8px)}
+h1{font-size:clamp(40px,6.6vw,84px);line-height:.98;margin:20px 0 18px;font-weight:900;letter-spacing:-2.5px}
+h1 .tw{display:inline-block;min-width:1ch}
+h1 .tw::after{content:"";display:inline-block;width:.08em;height:.85em;background:var(--acc);margin-left:4px;vertical-align:-.08em;animation:pxBlink 1s steps(1) infinite}
+.hero p.sub{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:31em;margin:0 0 30px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.stats div b{display:block;font-size:clamp(28px,3vw,38px);font-weight:900;letter-spacing:-1px;line-height:1}
+.stats div span{font-size:14px;color:var(--soft)}
+.stage{position:relative;aspect-ratio:1/1;max-height:620px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.stage .ring{position:absolute;inset:8%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--acc) 45%,transparent);animation:pxSpin 40s linear infinite;pointer-events:none}
+.stage .ring.r2{inset:18%;animation-duration:26s;animation-direction:reverse;border-color:color-mix(in srgb,var(--acc2) 45%,transparent)}
+.fallback{position:absolute;inset:22%;display:grid;grid-template-columns:repeat(4,1fr);gap:6%;}
+.fallback i{border-radius:18%;background:var(--acc);box-shadow:0 20px 40px -15px var(--acc);animation:pxFloat 4s ease-in-out infinite;animation-delay:calc(var(--k)*-.35s)}
+.fallback i.o{opacity:0}.fallback i.g{background:var(--acc2)}
+.has3d .fallback{display:none}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 40px -16px rgba(0,0,0,.45),inset 0 0 0 1px var(--line);font-weight:700;font-size:14px;pointer-events:none}
+.chip small{display:block;font-weight:600;color:var(--soft);font-size:12px}
+.chip .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--acc);color:#fff;flex:none}
+.chip .ic.g{background:#2fd27a}.chip .ic.y{background:var(--acc2);color:#111}
+.hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--soft);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.hint svg{animation:pxWiggle 2s ease-in-out infinite}
+/* marquee */
+.band-mq{padding-block:22px;border-block:1px solid var(--line);background:var(--card);backdrop-filter:blur(8px)}
+.mq{font-weight:900;font-size:clamp(22px,3vw,34px);letter-spacing:-.5px}
+.mq span{display:inline-flex;align-items:center;gap:2.2rem}
+.mq span::after{content:"";width:12px;height:12px;border-radius:3px;background:var(--acc);display:inline-block;animation:pxSpin 3s linear infinite}
+.mq.rev{font-size:clamp(16px,2vw,20px);color:var(--soft);margin-top:10px;font-weight:700}
+/* titulos */
+.kicker{font-weight:800;color:var(--acc);font-size:14px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:2px;background:currentColor}
+h2{font-size:clamp(34px,5vw,64px);line-height:1;margin:14px 0 14px;font-weight:900;letter-spacing:-2px}
+.lead{color:var(--soft);max-width:36em;margin:0 0 42px;font-size:18px}
+/* servicios */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border-radius:26px;box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -40px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .5s var(--ease)}
+.svc .card{padding:28px;display:flex;flex-direction:column}
+.svc .icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);margin-bottom:22px}
+.svc .card:nth-child(2) .icon{background:color-mix(in srgb,var(--acc2) 22%,transparent);color:#c98a00}
+.svc .card:nth-child(3) .icon{background:color-mix(in srgb,#7b5cff 18%,transparent);color:#7b5cff}
+.svc .icon svg{width:34px;height:34px}
+.svc h3{font-size:26px;margin:0 0 6px;letter-spacing:-.5px}
+.svc p{margin:0;color:var(--soft)}
+.svc ul{list-style:none;margin:18px 0 26px;padding:0;display:grid;gap:10px}
+.svc li{display:flex;gap:10px;align-items:flex-start}
+.svc li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.mo .svc li{opacity:0;transform:translateX(-14px);transition:.6s var(--ease)}
+.mo .svc .card.in li{opacity:1;transform:none}
+.mo .svc .card.in li:nth-child(2){transition-delay:.12s}.mo .svc .card.in li:nth-child(3){transition-delay:.24s}
+.price{margin-top:auto;padding-top:20px;border-top:1px dashed var(--line);font-size:40px;font-weight:900;letter-spacing:-1.5px;line-height:1}
+.price small{display:block;font-size:14px;color:var(--soft);font-weight:600;margin-top:8px;letter-spacing:0}
+/* trabajos */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.wcard{display:block;text-decoration:none;overflow:hidden}
+.wcard .img{height:320px;position:relative;overflow:hidden;border-radius:26px 26px 0 0}
+.wcard .txt{padding:22px 26px 28px;display:flex;justify-content:space-between;gap:16px;align-items:flex-end}
+.wcard h3{margin:0 0 4px;font-size:26px;letter-spacing:-.5px}
+.wcard p{margin:0;color:var(--soft)}
+.go{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;transition:transform .4s var(--spring)}
+.wcard:hover .go{transform:rotate(-45deg) scale(1.1)}
+.cafe-img{background:radial-gradient(120% 90% at 30% 20%,#f3e3cc,#d9b892 60%,#b98a5c)}
+.cafe-img img{position:absolute;width:44%;border-radius:22px;box-shadow:0 30px 50px -20px rgba(60,30,10,.55);transition:transform .7s var(--ease)}
+.cafe-img img:nth-child(1){left:6%;top:12%;transform:rotate(-8deg)}
+.cafe-img img:nth-child(2){left:30%;top:22%;z-index:2;width:46%}
+.cafe-img img:nth-child(3){right:5%;top:8%;transform:rotate(9deg)}
+.wcard:hover .cafe-img img:nth-child(1){transform:rotate(-14deg) translate(-12px,-6px)}
+.wcard:hover .cafe-img img:nth-child(3){transform:rotate(15deg) translate(12px,-6px)}
+.wcard:hover .cafe-img img:nth-child(2){transform:translateY(-10px) scale(1.04)}
+.barber-img{background:radial-gradient(120% 90% at 70% 20%,#2b2622,#0d0b0a)}
+.barber-img .pole{position:absolute;left:50%;top:10%;bottom:10%;width:84px;margin-left:-42px;border-radius:42px;overflow:hidden;box-shadow:0 0 0 6px #1b1b1b,0 0 0 8px #c9a94a,0 30px 60px -10px rgba(0,0,0,.8)}
+.barber-img .pole::before{content:"";position:absolute;inset:-100% 0 0;background:repeating-linear-gradient(-35deg,#fff 0 18px,#c8202c 18px 36px,#fff 36px 54px,#1f4e8c 54px 72px);animation:poleMove 2.2s linear infinite}
+.barber-img .pole::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.35) 40%,rgba(0,0,0,.4))}
+@keyframes poleMove{to{transform:translateY(87.9px)}}
+.barber-img .ui{position:absolute;right:7%;bottom:12%;width:170px;padding:14px;border-radius:18px;background:#f6f0e6;color:#1b1b1b;box-shadow:0 30px 50px -20px #000;transform:rotate(4deg);transition:transform .6s var(--spring)}
+.barber-img .ui.l{left:7%;right:auto;top:14%;bottom:auto;transform:rotate(-5deg);width:150px}
+.wcard:hover .barber-img .ui{transform:rotate(0) translateY(-8px)}
+.ui b{display:block;font-size:14px}.ui small{color:#6f675d;font-size:12px}
+.ui .sl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.ui .sl i{height:24px;border-radius:7px;background:#e6ddcf}.ui .sl i.on{background:#c8202c;animation:pxPulse 1.6s infinite}
+/* todo en uno */
+.combo .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.box{padding:30px;border-radius:30px}
+.stack{display:grid;gap:10px}
+.stack div{display:flex;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-weight:700}
+.stack div span:last-child{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.big{font-size:clamp(56px,8vw,100px);font-weight:900;line-height:1;margin:22px 0 6px;letter-spacing:-3px}
+.save{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:99px;background:#2fd27a22;color:#17a35c;font-weight:800;font-size:14px}
+/* cotizador */
+.quote{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:16px;align-items:center;padding:18px 20px;border-radius:20px;cursor:pointer;user-select:none;transition:transform .35s var(--spring),box-shadow .3s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .tg{flex:none;width:52px;height:30px;border-radius:99px;background:color-mix(in srgb,var(--ink) 14%,transparent);position:relative;transition:background .3s}
+.opt .tg::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .4s var(--spring)}
+.opt input:checked~.tg{background:var(--acc)}
+.opt input:checked~.tg::after{transform:translateX(22px)}
+.opt input:focus-visible~.tg{outline:3px solid var(--acc2);outline-offset:3px}
+.opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--acc),0 20px 40px -30px var(--acc)}
+.opt:active{transform:scale(.98)}
+.opt b{display:block;font-size:18px}.opt small{color:var(--soft)}
+.opt .pr{margin-left:auto;font-weight:900;font-size:18px;text-align:right;white-space:nowrap}
+.total{padding:30px;border-radius:26px;display:flex;flex-direction:column;gap:6px}
+.total .t1{font-size:clamp(46px,6vw,72px);font-weight:900;letter-spacing:-2px;line-height:1}
+.total .row{display:flex;justify-content:space-between;color:var(--soft);font-weight:600;padding:10px 0;border-bottom:1px dashed var(--line)}
+.total .btn{margin-top:auto}
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.steps svg.line{position:absolute;left:0;right:0;top:34px;width:100%;height:4px;overflow:visible}
+.step{padding:0 4px;position:relative}
+.step .n{width:68px;height:68px;border-radius:22px;display:grid;place-items:center;font-weight:900;font-size:26px;background:var(--acc);color:#fff;margin-bottom:18px;box-shadow:0 18px 30px -14px var(--acc);position:relative}
+.step:nth-child(odd) .n{background:var(--ink);color:var(--bg0)}
+.step b{display:block;font-size:20px;margin-bottom:4px}
+.step span{color:var(--soft)}
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px}
+details{border-radius:20px;padding:0 22px;transition:background .3s}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:800;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--acc) 14%,transparent);position:relative;transition:transform .4s var(--spring),background .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--acc);border-radius:2px}
+summary i::after{transform:rotate(90deg);transition:transform .3s}
+details[open] summary i{transform:rotate(180deg);background:var(--acc)}
+details[open] summary i::before{background:#fff}details[open] summary i::after{transform:rotate(0);background:#fff}
+details .a{color:var(--soft);padding:0 0 22px;margin:0}
+details[open] .a{animation:faqIn .45s var(--ease)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-8px)}}
+/* cta */
+.cta{text-align:center}
+.cta h2{font-size:clamp(40px,7vw,96px);letter-spacing:-3px;margin:0 auto 18px;max-width:12em}
+.cta p{color:var(--soft);font-size:19px;max-width:30em;margin:0 auto 30px}
+.btnwrap{position:relative;display:inline-block}
+.btnwrap::before,.btnwrap::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid var(--acc);animation:pxRing 2.4s ease-out infinite;pointer-events:none}
+.btnwrap::after{animation-delay:1.2s}
+.cta .btn{min-height:60px;padding:0 34px;font-size:18px}
+.note{margin-top:18px;font-size:14px;color:var(--soft)}
+footer{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){
+  nav .links{display:none}
+  .hero .wrap,.combo .wrap,.quote{grid-template-columns:1fr}
+  .stage{max-height:420px;margin-top:-10px}
+  .svc{grid-template-columns:1fr}
+  .work{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}.steps svg.line{display:none}
+}
+@media (max-width:520px){
+  h1{letter-spacing:-1.5px}
+  .stats{gap:18px}
+  .wcard .img{height:250px}
+  .steps{grid-template-columns:1fr}
+  .chip{font-size:12px;padding:8px 10px}.chip .ic{width:28px;height:28px}
+  .opt{padding:16px}.opt .pr{font-size:15px}
+}
+</style>
+</head>
+<body data-bg="studio">
+<div id="prog" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Pixelote Studio, inicio"><span class="px" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i class="o"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i class="g" style="--k:7"></i></span>Pixelote Studio</a>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#cotiza">Cotiza</a><a href="#preguntas">Preguntas</a></div>
+  <a class="btn sm mag rip" href="https://wa.me/522721724890?text=Hola%20Pixelote%20Studio%2C%20quiero%20informaci%C3%B3n">WhatsApp</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="eyebrow rv"><span class="live" aria-hidden="true"></span>Agenda abierta este mes</span>
+    <h1><span data-split>Hacemos que tu negocio se vea</span> <span class="gtext tw" data-type="épico|en todos lados|imparable|de otro nivel">épico</span></h1>
+    <p class="sub rv" style="--d:3">Reels para tus redes, la página donde te encuentran y la app que trabaja por ti todo el día. Todo en un solo lugar, para cualquier negocio.</p>
+    <div class="cta-row rv" style="--d:5">
+      <a class="btn mag rip shine" href="https://wa.me/522721724890?text=Hola%20Pixelote%20Studio%2C%20quiero%20una%20muestra%20gratis">Pide tu muestra gratis <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost mag rip" href="#trabajos">Ver trabajos</a>
+    </div>
+    <div class="stats" data-stagger>
+      <div><b data-count="48" data-suf=" h">48 h</b><span>para tu reel</span></div>
+      <div><b data-count="5" data-pre="3 a " data-suf=" días">3 a 5 días</b><span>para tu página</span></div>
+      <div><b data-count="100" data-suf="%">100%</b><span>hecho a tu medida</span></div>
+    </div>
+  </div>
+  <div class="stage rv" data-rv="zoom" style="--d:2">
+    <div class="ring" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
+    <div class="fallback" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i class="o"></i><i style="--k:3"></i><i class="o"></i><i style="--k:4"></i><i class="o"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i class="o"></i><i style="--k:8"></i><i class="o"></i><i class="o"></i><i class="g" style="--k:9"></i></div>
+    <canvas id="c3d" aria-label="Logo de Pixelote Studio en 3D. Arrástralo para girarlo."></canvas>
+    <div class="chip float" style="left:0;top:14%"><span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span>Reel listo<small>en 48 horas</small></span></div>
+    <div class="chip float d2" style="right:0;top:42%"><span class="ic g" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l4 4 10-10"/></svg></span><span>Pedido nuevo<small>llegó a tu WhatsApp</small></span></div>
+    <div class="chip float d3" style="left:6%;bottom:12%"><span class="ic y" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span>Cita apartada<small>sábado 11:00</small></span></div>
+    <span class="hint" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11V5a2 2 0 0 1 4 0v6m0-2a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L5.5 15a2 2 0 0 1 3-2.6L9 13"/></svg>Arrastra para girar</span>
+  </div>
+</div></header>
+
+<div class="band-mq" aria-hidden="true">
+  <div class="mq"><div><span>REELS</span><span>PÁGINAS WEB</span><span>APPS</span><span>DISEÑO 3D</span><span>REELS</span><span>PÁGINAS WEB</span><span>APPS</span><span>DISEÑO 3D</span></div><div><span>REELS</span><span>PÁGINAS WEB</span><span>APPS</span><span>DISEÑO 3D</span><span>REELS</span><span>PÁGINAS WEB</span><span>APPS</span><span>DISEÑO 3D</span></div></div>
+  <div class="mq rev"><div><span>Cafeterías</span><span>Barberías</span><span>Restaurantes</span><span>Tiendas</span><span>Gimnasios</span><span>Salones</span><span>Consultorios</span><span>Talleres</span></div><div><span>Cafeterías</span><span>Barberías</span><span>Restaurantes</span><span>Tiendas</span><span>Gimnasios</span><span>Salones</span><span>Consultorios</span><span>Talleres</span></div></div>
+</div>
+
+<section id="servicios"><div class="wrap">
+  <div class="kicker rv">Servicios</div>
+  <h2 data-split>Lo que hacemos por ti</h2>
+  <p class="lead rv">Tú atiendes tu negocio. Nosotros nos encargamos de cómo se ve en internet.</p>
+  <div class="svc" data-stagger="flip">
+    <article class="card spot" data-tilt>
+      <div class="icon float"><svg class="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/></svg></div>
+      <h3>Reels</h3><p>Videos verticales para Instagram, Facebook y TikTok.</p>
+      <ul><li>Tú grabas con tu celular, nosotros editamos</li><li>Subtítulos, música y tu logo</li><li>Entrega en 48 horas</li></ul>
+      <div class="price">$<span data-count="1300">1,300</span><small>al mes por 8 reels</small></div></article>
+    <article class="card spot" data-tilt>
+      <div class="icon float d2"><svg class="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01M7 13h6M7 16h10"/></svg></div>
+      <h3>Páginas web</h3><p>Tu negocio con dirección propia en internet.</p>
+      <ul><li>Tus productos o servicios, horario y ubicación</li><li>Botón directo a tu WhatsApp</li><li>Se ve perfecta en celular</li></ul>
+      <div class="price">$<span data-count="1500">1,500</span><small>pago único, más $200 al mes de mantenimiento</small></div></article>
+    <article class="card spot" data-tilt>
+      <div class="icon float d3"><svg class="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg></div>
+      <h3>Apps web</h3><p>Herramientas que trabajan por ti todo el día.</p>
+      <ul><li>Citas y reservaciones en línea</li><li>Pedidos y catálogo que llegan a tu WhatsApp</li><li>Clientes, membresías y agenda en un solo lugar</li></ul>
+      <div class="price">Desde $<span data-count="2500">2,500</span><small>más $250 al mes de mantenimiento</small></div></article>
+  </div>
+</div></section>
+
+<section id="trabajos"><div class="wrap">
+  <div class="kicker rv">Trabajos de muestra</div>
+  <h2 data-split>Míralo funcionando</h2>
+  <p class="lead rv">Dos proyectos de ejemplo para que veas cómo queda. Lo mismo lo hacemos para cualquier giro. Ábrelos en tu celular y pruébalos.</p>
+  <div class="work" data-stagger="zoom">
+    <a class="card wcard spot" data-tilt href="niebla.html">
+      <div class="img cafe-img"><img src="img/americano.jpg" alt="" loading="lazy"><img src="img/capuchino.jpg" alt="" loading="lazy"><img src="img/concha.jpg" alt="" loading="lazy"></div>
+      <div class="txt"><div><h3>Niebla Café</h3><p>Página con menú en 3D y pedidos que llegan por WhatsApp.</p></div><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+    <a class="card wcard spot" data-tilt href="filo.html">
+      <div class="img barber-img"><div class="pole" aria-hidden="true"></div>
+        <div class="ui l" aria-hidden="true"><b>Fade</b><small>Con Toño · 45 min</small><div class="sl"><i></i><i class="on"></i><i></i></div></div>
+        <div class="ui" aria-hidden="true"><b>Cita confirmada</b><small>Sábado 11:00</small><div class="sl"><i></i><i></i><i class="on"></i></div></div></div>
+      <div class="txt"><div><h3>Filo Barbería</h3><p>Página con app de citas: servicio, barbero, día y hora.</p></div><span class="go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="combo" id="todo"><div class="wrap">
+  <div>
+    <div class="kicker rv">Paquete</div>
+    <h2 data-split>Todo en uno</h2>
+    <p class="lead rv">Página, app y reels hechos por el mismo equipo, con el mismo estilo. Tus clientes te ven en redes, entran a tu página y piden o apartan desde ahí.</p>
+    <a class="btn mag rip shine rv" href="https://wa.me/522721724890?text=Hola%2C%20me%20interesa%20el%20paquete%20Todo%20en%20uno">Quiero el paquete</a>
+  </div>
+  <div class="card box gborder rv" data-rv="zoom">
+    <div class="stack" data-stagger="right">
+      <div><span>Página web</span><span>$1,500</span></div>
+      <div><span>App de pedidos o citas</span><span>$2,500</span></div>
+      <div><span>8 reels el primer mes</span><span>$1,300</span></div>
+    </div>
+    <div class="big">$<span data-count="4500">4,500</span></div>
+    <span class="save pulse">Ahorras $800</span>
+    <p style="color:var(--soft);margin:14px 0 0">el primer mes. Después, $1,600 al mes por 8 reels y mantenimiento.</p>
+  </div>
+</div></section>
+
+<section id="cotiza"><div class="wrap">
+  <div class="kicker rv">Cotizador</div>
+  <h2 data-split>Arma tu paquete</h2>
+  <p class="lead rv">Prende lo que necesitas y ve el precio al instante.</p>
+  <div class="quote">
+    <div class="opts" data-stagger="left">
+      <label class="opt card"><input type="checkbox" data-k="reels" checked><span class="tg" aria-hidden="true"></span><span><b>Reels</b><small>8 al mes</small></span><span class="pr">$1,300/mes</span></label>
+      <label class="opt card"><input type="checkbox" data-k="web" checked><span class="tg" aria-hidden="true"></span><span><b>Página web</b><small>pago único + $200/mes</small></span><span class="pr">$1,500</span></label>
+      <label class="opt card"><input type="checkbox" data-k="app"><span class="tg" aria-hidden="true"></span><span><b>App web</b><small>pago único + $250/mes</small></span><span class="pr">$2,500</span></label>
+    </div>
+    <div class="card total spot rv" data-rv="right" aria-live="polite">
+      <span style="color:var(--soft);font-weight:700">Primer mes</span>
+      <div class="t1" id="q1">$2,800</div>
+      <div class="row"><span>Después, cada mes</span><b id="q2">$1,500</b></div>
+      <div class="row" id="qsave" hidden><span>Descuento todo en uno</span><b style="color:#17a35c">−$800</b></div>
+      <a class="btn mag rip shine" id="qbtn" href="#">Pedir esta cotización</a>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker rv">Proceso</div>
+  <h2 data-split>Así trabajamos</h2>
+  <p class="lead rv">Sin vueltas y sin pagar a ciegas.</p>
+  <div class="steps">
+    <svg class="line draw" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><line x1="40" y1="2" x2="960" y2="2" stroke="var(--acc)" stroke-width="3" stroke-dasharray="1 0"/></svg>
+    <div class="step rv" data-rv="pop" style="--d:1"><div class="n">1</div><b>Platicamos</b><span>Nos cuentas qué vendes y qué necesitas, por WhatsApp.</span></div>
+    <div class="step rv" data-rv="pop" style="--d:3"><div class="n">2</div><b>Te mostramos</b><span>Te hacemos una muestra gratis antes de que pagues.</span></div>
+    <div class="step rv" data-rv="pop" style="--d:5"><div class="n">3</div><b>Lo dejamos listo</b><span>Página en 3 a 5 días, reels en 48 horas.</span></div>
+    <div class="step rv" data-rv="pop" style="--d:7"><div class="n">4</div><b>Seguimos contigo</b><span>Cambios de precios, fotos y horarios cuando los necesites.</span></div>
+  </div>
+</div></section>
+
+<section id="preguntas"><div class="wrap">
+  <div class="kicker rv">Preguntas</div>
+  <h2 data-split>Lo que más nos preguntan</h2>
+  <div class="faq" data-stagger>
+    <details class="card"><summary>¿Sirve para mi negocio?<i aria-hidden="true"></i></summary><p class="a">Sí. Lo hacemos para cualquier giro: comida, belleza, salud, tiendas, servicios o lo que vendas.</p></details>
+    <details class="card"><summary>¿Necesito tener fotos o videos?<i aria-hidden="true"></i></summary><p class="a">No hace falta. Grabas con tu celular como puedas y nosotros lo editamos para que se vea profesional.</p></details>
+    <details class="card"><summary>¿Cuándo pago?<i aria-hidden="true"></i></summary><p class="a">Primero ves tu muestra gratis. Si te gusta, pagas y lo dejamos listo.</p></details>
+    <details class="card"><summary>¿Puedo cambiar precios u horarios después?<i aria-hidden="true"></i></summary><p class="a">Sí. El mantenimiento mensual incluye esos cambios: nos escribes y lo actualizamos.</p></details>
+  </div>
+</div></section>
+
+<section class="cta" id="contacto"><div class="wrap">
+  <h2 data-split>¿Lo hacemos para tu negocio?</h2>
+  <p class="rv">Escríbenos y te mandamos una muestra gratis hecha con el nombre de tu negocio.</p>
+  <span class="btnwrap rv" data-rv="pop"><a class="btn mag rip shine" href="https://wa.me/522721724890?text=Hola%20Pixelote%20Studio%2C%20quiero%20una%20muestra">Escribir por WhatsApp</a></span>
+  <div class="note rv">Te contestamos por WhatsApp al 272 172 4890.</div>
+</div></section>
+
+<footer><div class="wrap"><span>Pixelote Studio · Hecho en Veracruz para todo México</span><span>Precios en pesos mexicanos</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="fx.js"></script>
+<script src="motion.js"></script>
+<script>
+(function(){
+  const fmt=n=>'$'+n.toLocaleString('es-MX');
+  const ins=[...document.querySelectorAll('.opt input')];
+  const q1=document.getElementById('q1'),q2=document.getElementById('q2'),qs=document.getElementById('qsave'),qb=document.getElementById('qbtn');
+  let shown=2800;
+  function anim(to){const from=shown,st=performance.now();shown=to;const f=n=>{const k=Math.min(1,(n-st)/500),e=1-Math.pow(1-k,3);q1.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+  function calc(){const on={};ins.forEach(i=>on[i.dataset.k]=i.checked);
+    let first=0,month=0;const all=on.reels&&on.web&&on.app;
+    if(all){first=4500;month=1600;}else{if(on.reels){first+=1300;month+=1300;}if(on.web){first+=1500;month+=200;}if(on.app){first+=2500;month+=250;}}
+    anim(first);q2.textContent=fmt(month);qs.hidden=!all;if(window.PXM)PXM.bump(q1);
+    const names=[on.reels&&'reels',on.web&&'página web',on.app&&'app web'].filter(Boolean);
+    qb.href='https://wa.me/522721724890?text='+encodeURIComponent('Hola Pixelote Studio, quiero cotizar: '+(names.join(', ')||'información')+'. Primer mes '+fmt(first)+'.');
+    qb.style.pointerEvents=names.length?'':'none';qb.style.opacity=names.length?'':'.5';}
+  ins.forEach(i=>i.addEventListener('change',calc));calc();
+  if(window.PXM)PXM.init();
+  if(window.PX&&window.THREE){PX.mount(document.getElementById('c3d'),PX.logoScene);}
+})();
+</script>
+</body>
+</html>
