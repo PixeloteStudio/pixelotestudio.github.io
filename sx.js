@@ -2,13 +2,16 @@
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const L=[...document.querySelectorAll('.depth i')].map(el=>{const cs=getComputedStyle(el);return{el,d:parseFloat(el.style.getPropertyValue('--d'))||.3,y:parseFloat(el.style.getPropertyValue('--y'))||.5,r:Math.random()*360,vr:(Math.random()-.5)*.25,ph:Math.random()*6.28,px:el.classList.contains('px')};});
-  const H2=[...document.querySelectorAll('h2[data-split]')];
+  const lite=document.documentElement.classList.contains('lite');let fr=0;
+  const H2=lite?[]:[...document.querySelectorAll('h2[data-split]')];
   let mx=0,my=0,tx=0,ty=0;
   addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;},{passive:true});
-  function f(t){mx+=(tx-mx)*.06;my+=(ty-my)*.06;const vh=innerHeight,span=vh+320,sy=scrollY;
+  function f(t){if(lite&&(fr++&1)){requestAnimationFrame(f);return;}
+    const vh0=innerHeight,hk=H2.map(h=>{const b=h.getBoundingClientRect();return (b.bottom<-200||b.top>vh0+200)?null:(b.top+b.height/2-vh0/2)/vh0;});
+    mx+=(tx-mx)*.06;my+=(ty-my)*.06;const vh=innerHeight,span=vh+320,sy=scrollY;
     L.forEach(o=>{let y=(o.y*vh-sy*o.d*.9)%span;if(y<0)y+=span;y-=160;const x=-mx*90*o.d,yy=y-my*60*o.d+Math.sin(t/1600+o.ph)*14*o.d;
       o.r+=o.vr;o.el.style.transform=`translate3d(${x}px,${yy}px,0)`+(o.px?` rotate(${o.r}deg) rotateX(${o.r*.7}deg)`:` scale(${.85+o.d*.3})`);});
-    H2.forEach(h=>{const b=h.getBoundingClientRect();if(b.bottom<-200||b.top>vh+200)return;const k=(b.top+b.height/2-vh/2)/vh;h.style.setProperty('--py',(k*-34).toFixed(1)+'px');});
+    H2.forEach((h,i)=>{const k=hk[i];if(k===null)return;h.style.setProperty('--py',(k*-34).toFixed(1)+'px');});
     requestAnimationFrame(f);}
   requestAnimationFrame(f);
 })();
@@ -22,8 +25,9 @@
   function go(i,inst){i=Math.max(0,Math.min(cards.length-1,i));const c=cards[i];tr.scrollTo({left:c.offsetLeft-(tr.clientWidth-c.offsetWidth)/2,behavior:inst?'auto':'smooth'});}
   function play(){vids.forEach((v,i)=>{if(i===act&&vis){v.muted=!sound;const p=v.play();if(p&&p.catch)p.catch(()=>{});}else{v.pause();v.muted=true;}});
     cards.forEach((c,i)=>{const s=c.querySelector('.snd');s.classList.toggle('muted',!(i===act&&sound));s.setAttribute('aria-label',(i===act&&sound)?'Quitar sonido':'Activar sonido');});}
-  function upd(){const r=tr.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
-    cards.forEach((c,i)=>{const w=c.offsetWidth+parseFloat(getComputedStyle(tr).columnGap||30);const b=c.getBoundingClientRect();const d=(b.left+b.width/2-cx)/w;const a=Math.min(Math.abs(d),2.2);
+  function upd(){const r=tr.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;const gap=parseFloat(getComputedStyle(tr).columnGap)||30;
+    const D=cards.map(c=>{const b=c.getBoundingClientRect();return (b.left+b.width/2-cx)/(c.offsetWidth+gap);});
+    cards.forEach((c,i)=>{const d=D[i];const a=Math.min(Math.abs(d),2.2);
       if(!red){c.style.transform=`translateZ(${(-a*170).toFixed(1)}px) rotateY(${(Math.max(-2.2,Math.min(2.2,d))*-26).toFixed(1)}deg) scale(${(1-a*.05).toFixed(3)})`;}
       c.style.opacity=(1-a*.28).toFixed(2);c.style.zIndex=String(20-Math.round(a*5));if(Math.abs(d)<bd){bd=Math.abs(d);best=i;}});
     if(best!==act){act=best;cards.forEach((c,i)=>c.classList.toggle('on',i===act));db.forEach((b,i)=>{b.classList.toggle('on',i===act);b.setAttribute('aria-selected',i===act);});play();}}
@@ -91,4 +95,86 @@
   fab.addEventListener('click',()=>R.classList.contains('open')?close():open());R.querySelector('.hd .x').addEventListener('click',close);
   addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   setTimeout(()=>{if(!started)R.classList.add('hinted');setTimeout(()=>R.classList.remove('hinted'),7000);},6000);
+})();
+
+/* ===== Giros: ¿Tienes una cafetería? Mira esto ===== */
+(function(){
+  var sec=document.getElementById('giros'); if(!sec) return;
+  var WA='https://wa.me/522721724890?text=';
+  var G=[
+    {k:'cafeteria',n:'Cafetería',a:'una cafetería',c:'var(--sa)',reel:'ad-cafeteria',demo:'demos/grano-lento/',
+     t:'Que tus clientes vuelvan por su café',
+     l:['Menú digital con QR y fotos que se antojan','Tarjeta de sellos en el celular: al décimo café, uno gratis','Pedidos para llevar que te llegan a WhatsApp','Reels con humor que la gente comparte'],
+     p:'Negocio Completo',$:'$7,500 – $13,000 pago único'},
+    {k:'restaurante',n:'Restaurante',a:'un restaurante',c:'var(--ru)',reel:'ad-restaurante',demo:'demos/sazon-47/',
+     t:'Mesas llenas y menos “¿ya mero?”',
+     l:['Menú QR en cada mesa, fácil de cambiar','Página con fotos, horario y ubicación en Google Maps','Pedidos para llevar directo a tu WhatsApp','Reels que antojan a toda la ciudad'],
+     p:'Web de Negocio Completa',$:'$9,000 – $18,000 pago único'},
+    {k:'barberia',n:'Barbería o salón',a:'una barbería',c:'var(--em)',reel:'ad-barberia',demo:'demos/ferro/',
+     t:'Agenda llena sin contestar mensajes todo el día',
+     l:['App de citas: servicio, barbero, día y hora','Recordatorio para que no te dejen plantado','Galería de cortes para que elijan antes de llegar','Reels de antes y después'],
+     p:'App Web a medida',$:'$15,000 – $40,000+'},
+    {k:'gym',n:'Gimnasio',a:'un gimnasio',c:'var(--am)',reel:'ad-gimnasio',demo:'demos/ferrox/',
+     t:'Que tus socios no dejen de ir',
+     l:['App con racha de asistencia y retos del mes','Planes y precios claros para inscribirse','Recordatorio cuando un socio deja de ir','Reels motivadores para atraer gente nueva'],
+     p:'App Web a medida',$:'$15,000 – $40,000+'},
+    {k:'floreria',n:'Florería',a:'una florería',c:'#e889b5',reel:'ad-floreria',demo:'demos/brotea-pedidos/',
+     t:'Que te pidan flores aunque ya hayas cerrado',
+     l:['Catálogo de ramos con precio y foto','Pedidos con entrega el mismo día por WhatsApp','Recordatorio de fechas especiales para tus clientes','Reels para San Valentín, 10 de mayo y aniversarios'],
+     p:'App Web a medida',$:'$15,000 – $40,000+'},
+    {k:'hotel',n:'Hotel',a:'un hotel',c:'#6fc3d8',reel:'ad-hotel',demo:'demos/casa-neblina/',
+     t:'Reservas directas, sin pagar comisión',
+     l:['Página con habitaciones, fotos y precios','Botón para apartar por WhatsApp','Ficha en Google Maps con reseñas','Reels de tus vistas y tus cuartos'],
+     p:'Web de Negocio Completa',$:'$9,000 – $18,000 pago único'},
+    {k:'autos',n:'Taller o autolavado',a:'un taller o autolavado',c:'#9aa7b8',reel:'ad-autos',demo:'demos/kroma/',
+     t:'Que te encuentren cuando buscan en Google',
+     l:['Página con servicios y precios','Que salgas en Google Maps cuando buscan cerca','Botón para agendar o cotizar por WhatsApp','Reels de antes y después de cada carro'],
+     p:'Paquete Presencia (Web + Maps)',$:'$4,500 – $8,500 pago único'}
+  ];
+  var tabs=sec.querySelector('.gtabs'),panel=sec.querySelector('.gpanel'),phone=sec.querySelector('.gphone'),
+      vid=phone.querySelector('video'),ifr=phone.querySelector('iframe'),snd=phone.querySelector('.snd'),
+      sw=phone.querySelectorAll('.gsw button'),info=sec.querySelector('.ginfo'),
+      cur=0,view='reel',seen=false;
+  G.forEach(function(g,i){
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.style.setProperty('--c',g.c);
+    b.innerHTML='<i aria-hidden="true"></i>'+g.n;b.addEventListener('click',function(){set(i,true)});tabs.appendChild(b);
+  });
+  function play(){ if(view==='reel'&&seen&&!vid.hidden){var p=vid.play();if(p&&p.catch)p.catch(function(){});} }
+  function setView(v){
+    view=v; sw.forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+    phone.classList.toggle('web',v==='web');
+    if(v==='web'){ vid.pause(); var g=G[cur]; if(ifr.getAttribute('data-k')!==g.k){ifr.src=g.demo;ifr.setAttribute('data-k',g.k);} }
+    else play();
+  }
+  function set(i,user){
+    cur=i;var g=G[i];
+    tabs.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+    panel.style.setProperty('--c',g.c);
+    info.classList.remove('sw');void info.offsetWidth;info.classList.add('sw');
+    info.querySelector('.gq').textContent='¿Tienes '+g.a+'? Mira esto';
+    info.querySelector('.gt').textContent=g.t;
+    info.querySelector('.gl').innerHTML=g.l.map(function(x){return '<li>'+x+'</li>'}).join('');
+    info.querySelector('.gpk b').textContent=g.p;
+    info.querySelector('.gpk em').textContent=g.$;
+    var wa=info.querySelector('.gwa');wa.textContent='Lo quiero para mi '+g.n.toLowerCase().replace(' o salón','').replace('taller o autolavado','negocio');
+    wa.href=WA+encodeURIComponent('Hola Seyatix, tengo '+g.a+' y me interesa '+g.p+' ('+g.$+'). ¿Me mandan una muestra gratis?');
+    var dm=info.querySelector('.gdemo');dm.href=g.demo;
+    sw[0].hidden=!g.reel;
+    if(g.reel){vid.hidden=false;vid.poster='reels/'+g.reel+'.jpg';vid.src='reels/'+g.reel+'.mp4';vid.muted=true;snd.classList.add('muted');snd.setAttribute('aria-label','Activar sonido');}
+    else{vid.pause();vid.hidden=true;vid.removeAttribute('src');}
+    ifr.removeAttribute('data-k');
+    setView(g.reel?(user&&view==='web'?'web':'reel'):'web');
+  }
+  sw.forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.v)})});
+  snd.addEventListener('click',function(){vid.muted=!vid.muted;snd.classList.toggle('muted',vid.muted);snd.setAttribute('aria-label',vid.muted?'Activar sonido':'Quitar sonido');if(!vid.muted)play();});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(seen)play();else vid.pause();})},{threshold:.3}).observe(phone);
+  } else { seen=true; }
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm&&window.matchMedia&&matchMedia('(pointer:fine)').matches){
+    panel.addEventListener('mousemove',function(e){var r=phone.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;
+      phone.querySelector('.ph').style.setProperty('--gy',(x*14).toFixed(2)+'deg');phone.querySelector('.ph').style.setProperty('--gx',(-y*10).toFixed(2)+'deg');});
+    panel.addEventListener('mouseleave',function(){var p=phone.querySelector('.ph');p.style.setProperty('--gy','0deg');p.style.setProperty('--gx','0deg');});
+  }
+  set(0,false);
 })();

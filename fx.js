@@ -130,12 +130,12 @@ PX.poleScene=function(T,doc){
 /* ---------- Montaje en la página ---------- */
 PX.mount=function(canvas,build){
   const T=window.THREE;if(!T||!canvas)return false;
-  let r;try{r=new T.WebGLRenderer({canvas,alpha:true,antialias:true});}catch(e){return false}
+  const lite=document.documentElement.classList.contains('lite');let r;try{r=new T.WebGLRenderer({canvas,alpha:true,antialias:!lite,powerPreference:lite?'low-power':'default'});}catch(e){return false}
   if(!r.getContext())return false;
-  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,lite?1.5:2));
   if(T.sRGBEncoding)r.outputEncoding=T.sRGBEncoding;
   if(T.ACESFilmicToneMapping){r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;}
-  r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+  r.shadowMap.enabled=!lite;r.shadowMap.type=T.PCFSoftShadowMap;
   const s=build(T,document);
   try{s.scene.environment=PX.studio(T,r);}catch(e){}
   function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);s.cam.aspect=w/h;s.cam.updateProjectionMatrix();s.fit&&s.fit(w/h);}

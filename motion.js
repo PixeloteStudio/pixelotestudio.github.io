@@ -15,13 +15,14 @@ M.bg=function(){
   const mode=document.body.dataset.bg||'studio';
   const cv=document.createElement('canvas');cv.id='bgfx';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
   const ctx=cv.getContext('2d');if(!ctx)return;
-  let w=0,h=0,dpr=1,pal={},parts=[],mx=.5,my=.5,tmx=.5,tmy=.5,sy=0,t=0,run=true;
+  const lite=document.documentElement.classList.contains('lite');let fr=0,lw=0;let w=0,h=0,dpr=1,pal={},parts=[],mx=.5,my=.5,tmx=.5,tmy=.5,sy=0,t=0,run=true;
   function readPal(){pal={base:rgb(css('--bg0','#111')),a:rgb(css('--bgA','#e5232b')),b:rgb(css('--bgB','#ffb703')),c:rgb(css('--bgC','#5b2bff')),dot:rgb(css('--dot','#ffffff'))};const B=pal.base;pal.dark=(B[0]*.3+B[1]*.59+B[2]*.11)<110;}
-  function size(){dpr=Math.min(W.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    const n=Math.round(Math.min(70,w*h/16000));parts=[];for(let i=0;i<n;i++)parts.push(np(true));}
+  function size(){if(lite&&lw===innerWidth&&parts.length)return;lw=innerWidth;dpr=lite?1:Math.min(W.devicePixelRatio||1,1.5);w=innerWidth;h=lite?Math.max(innerHeight,(screen&&screen.height)||0):innerHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(lite?16:70,w*h/16000));parts=[];for(let i=0;i<n;i++)parts.push(np(true));}
   function np(any){return{x:Math.random()*w,y:any?Math.random()*h:h+20,z:.3+Math.random()*.9,s:2+Math.random()*5,r:Math.random()*6.28,vr:(Math.random()-.5)*.02,ph:Math.random()*6.28,c:Math.random()};}
   const blobs=[{k:'a',x:.15,y:.2,r:.55,sx:.13,sy:.09,f:.00021},{k:'b',x:.85,y:.3,r:.45,sx:.1,sy:.14,f:.00017},{k:'c',x:.5,y:.85,r:.6,sx:.16,sy:.08,f:.00013},{k:'a',x:.9,y:.9,r:.4,sx:.08,sy:.12,f:.00025}];
   function frame(now){
+    if(lite&&run&&(fr++&1)){requestAnimationFrame(frame);return;}
     t=now||0;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
     const B=pal.base;ctx.globalCompositeOperation='source-over';ctx.fillStyle=`rgb(${B[0]},${B[1]},${B[2]})`;ctx.fillRect(0,0,w,h);
     const big=Math.max(w,h);
