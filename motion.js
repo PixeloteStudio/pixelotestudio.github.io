@@ -1,4 +1,4 @@
-/* Pixelote motion kit: fondo animado, revelados, texto, contadores, botones */
+/* Seyatix motion kit: fondo animado, revelados, texto, contadores, botones */
 (function(){
 const W=typeof window!=='undefined'?window:null;if(!W)return;
 const reduce=!!(W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);

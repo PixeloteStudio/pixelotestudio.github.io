@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brotea · atelier floral</title>
+<meta name="claude:search" content="Página web demo de una florería ficticia llamada Brotea, hecha para mostrar a florerías. El visitante recorre ramos en 3D que cambian el color de toda la página, ve cómo se arma un ramo al hacer scroll, arma su propio ramo flor por flor con tarjeta, elige horario de entrega el mismo día y manda su pedido por WhatsApp. Estilo inmersivo de tienda en línea premium.">
+<style>
+@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Fraunces;src:url(assets/fonts/fraunces-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:Caveat;src:url(assets/fonts/caveat-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Caveat;src:url(assets/fonts/caveat-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Grotesk;src:url(assets/fonts/space-grotesk-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Grotesk;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Grotesk;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#2a0509;--ink:#fbe9e6;--acc:#e0b46a;--soft:rgba(255,255,255,.08);--glow:#b3122a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Grotesk,system-ui,sans-serif;overflow-x:clip;transition:background-color .9s ease,color .9s ease}
+img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.serif{font-family:Fraunces,Georgia,serif}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:#160206;color:#fbe9e6;display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .w{text-align:center}
+#loader .logo{font:600 clamp(44px,9vw,110px)/1 Fraunces,serif;letter-spacing:-.02em}
+#loader .pct{font:500 15px Grotesk;opacity:.7;margin-top:14px}
+#loader .bar{width:220px;height:2px;background:rgba(255,255,255,.15);margin:18px auto 0;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:#e0b46a;transition:width .2s}
+
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:20px;padding:16px clamp(16px,4vw,48px);color:var(--ink);transition:color .9s}
+nav.top .brand{font:600 26px/1 Fraunces,serif;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+nav.top .brand small{font:400 12px Grotesk;opacity:.65;margin-left:8px;letter-spacing:0}
+nav.top .links{display:flex;gap:22px;font-size:14px}
+nav.top .links a{text-decoration:none;opacity:.8}
+nav.top .links a:hover{opacity:1}
+.pill{border:1px solid currentColor;border-radius:99px;padding:10px 18px;background:transparent;font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none}
+.pill.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cartbtn b{background:var(--acc);color:#1a0a0a;border-radius:99px;padding:0 7px;font-size:12px;min-width:20px;text-align:center}
+@media(max-width:860px){nav.top .links{display:none}}
+
+/* hero */
+#hero{height:500vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;padding:90px clamp(16px,5vw,72px) 120px}
+.stage canvas#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.copy{position:relative;z-index:4}
+.kicker{font-size:14px;opacity:.75;margin:0 0 14px;display:flex;gap:10px;align-items:center}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+h1.name{font:600 clamp(56px,9.2vw,148px)/.9 Fraunces,serif;letter-spacing:-.035em;margin:0;overflow:hidden}
+h1.name span{display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+h1.name span.out{transform:translateY(105%);opacity:0}
+h1.name em{font-style:italic;font-weight:400}
+h1.name.long{font-size:clamp(48px,7vw,112px)}
+.desc{max-width:420px;font-size:17px;opacity:.85;margin:22px 0 26px;min-height:4.6em}
+.buy{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.price{font:600 34px/1 Fraunces,serif;margin-right:8px}
+.price small{font:400 13px Grotesk;opacity:.6;display:block;margin-top:6px}
+.btn{border:0;border-radius:99px;padding:15px 24px;min-height:48px;font-weight:500;font-size:15px;background:var(--acc);color:var(--onacc,#140707);display:inline-flex;gap:8px;align-items:center;text-decoration:none;transition:transform .2s,background .9s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid currentColor}
+.visual{position:relative;height:100%;display:grid;place-items:center;z-index:2;perspective:1200px}
+.halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 62%);opacity:.55;filter:blur(20px);transition:background .9s}
+.ring{position:absolute;width:64%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;opacity:.15}
+.ring.b{width:84%;opacity:.08}
+.bq{position:absolute;height:min(78vh,92%);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.35));transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.bq.enter{transform:translateY(40%) rotate(14deg) scale(.7);opacity:0}
+.bq.leave{transform:translateY(-35%) rotate(-12deg) scale(.75);opacity:0}
+.floaty{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.giant{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font:900 clamp(120px,24vw,380px)/.8 Fraunces,serif;letter-spacing:-.06em;opacity:.07;white-space:nowrap;z-index:1;pointer-events:none;transition:opacity .6s}
+.picker{position:absolute;left:0;right:0;bottom:22px;z-index:5;display:flex;justify-content:center;gap:10px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.picker button{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:var(--soft);border-radius:99px;padding:6px 16px 6px 6px;min-height:52px;flex:none;transition:border-color .3s,background .3s;font-size:14px}
+.picker button img{width:40px;height:40px;object-fit:contain}
+.picker button[aria-current=true]{border-color:currentColor;background:transparent}
+.scrollhint{position:absolute;right:clamp(16px,5vw,72px);bottom:96px;font-size:13px;opacity:.6;z-index:5}
+.progress{position:absolute;left:clamp(16px,5vw,72px);right:clamp(16px,5vw,72px);bottom:90px;height:2px;background:var(--soft);z-index:5}
+.progress i{display:block;height:100%;background:var(--acc);width:0}
+@media(max-width:860px){
+ .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:76px 18px 100px;align-items:end}
+ .visual{grid-row:1;height:100%}
+ .bq{height:100%}
+ .copy{grid-row:2}
+ h1.name{font-size:clamp(44px,13vw,72px)}
+ .desc{font-size:15px;margin:12px 0 14px;min-height:0}
+ .price{font-size:26px}
+ .scrollhint,.progress{display:none}
+ .picker{justify-content:flex-start;bottom:16px}
+ .picker button span{display:none}
+ .picker button{padding:6px}
+}
+
+/* sections */
+section.band{padding:clamp(72px,10vw,140px) clamp(16px,5vw,72px);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font:600 clamp(36px,5.2vw,72px)/1 Fraunces,serif;letter-spacing:-.03em;margin:0 0 18px}
+h2 em{font-weight:400}
+.lead{font-size:18px;max-width:560px;opacity:.85;margin:0 0 40px}
+
+/* assembly */
+#arma{height:420vh;position:relative;background:#140306;color:#f8e8e3}
+#arma .stage2{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:80px clamp(16px,5vw,72px) 40px;overflow:hidden}
+.layers{position:relative;height:min(82vh,760px);aspect-ratio:1000/1158;margin:0 auto}
+.layers img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform,opacity}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.steps li{opacity:.25;transition:opacity .5s,transform .5s;transform:translateX(-10px)}
+.steps li.on{opacity:1;transform:none}
+.steps b{display:block;font:600 clamp(24px,3vw,38px)/1.1 Fraunces,serif}
+.steps span{font-size:15px;opacity:.75}
+.card-note{position:absolute;right:6%;bottom:14%;width:min(240px,40%);background:#fffaf2;color:#3a1a12;padding:18px 18px 16px;border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.4);font:500 24px/1.15 Caveat,cursive;transform:rotate(-7deg) translateY(60px);opacity:0;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.card-note.on{transform:rotate(-7deg);opacity:1}
+@media(max-width:860px){#arma .stage2{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:70px 18px 24px}.layers{height:52vh}.steps{gap:10px}.steps li{display:none}.steps li.cur{display:block}}
+
+/* builder */
+#builder{background:#fbf3ee;color:#2b0d14}
+#builder .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.preview{position:sticky;top:90px;background:radial-gradient(circle at 50% 35%,#fff 0%,#f3e2da 70%);border-radius:28px;aspect-ratio:4/5;overflow:hidden}
+.preview .cluster{position:absolute;inset:0}
+.preview .cluster img{position:absolute;transition:all .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 8px 10px rgba(60,10,20,.25))}
+.preview svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.preview .tag{position:absolute;left:18px;top:16px;font-size:13px;background:#fff;border-radius:99px;padding:6px 12px}
+.preview .mini{position:absolute;right:16px;bottom:16px;width:44%;background:#fffaf2;padding:14px;border-radius:4px;box-shadow:0 14px 30px rgba(60,10,20,.25);transform:rotate(-4deg);font:500 22px/1.1 Caveat,cursive;color:#3a1a12;min-height:80px;overflow-wrap:anywhere}
+.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.fitem{background:#fff;border-radius:18px;padding:12px;display:grid;gap:6px;text-align:center;border:1px solid #f0dcd6}
+.fitem img{width:72px;height:72px;object-fit:contain;margin:0 auto}
+.fitem .n{font-weight:500;font-size:14px}
+.fitem .p{font-size:13px;opacity:.7}
+.qty{display:flex;align-items:center;justify-content:center;gap:10px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid #e3c7bf;background:#fff;font-size:20px;line-height:1}
+.qty output{min-width:22px;font-weight:700}
+.lbl{font-weight:500;margin:0 0 10px;font-size:15px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.swatches button{display:flex;align-items:center;gap:8px;border:1px solid #e3c7bf;background:#fff;border-radius:99px;padding:6px 14px 6px 6px;min-height:44px;font-size:14px}
+.swatches button i{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+.swatches button[aria-pressed=true]{border-color:#2b0d14;box-shadow:0 0 0 1px #2b0d14}
+textarea{width:100%;border:1px solid #e3c7bf;border-radius:16px;padding:14px;min-height:96px;background:#fff;font-size:16px;resize:vertical}
+.total{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding-top:24px;border-top:1px solid #ecd3cc}
+.total .t{font:600 40px/1 Fraunces,serif}
+.total .t small{display:block;font:400 13px Grotesk;opacity:.6;margin-top:6px}
+#builder .btn{background:#2b0d14;color:#fbf3ee}
+@media(max-width:860px){#builder .grid{grid-template-columns:1fr}.preview{position:relative;top:0;max-width:440px;margin:0 auto;width:100%}}
+
+/* delivery */
+#entrega{background:#0f2a1e;color:#eaf5e4}
+#entrega .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.clock{font:600 clamp(64px,10vw,140px)/.9 Fraunces,serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.clock small{display:block;font:400 16px Grotesk;letter-spacing:0;opacity:.75;margin-top:14px}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px}
+.zones{display:grid;gap:8px;margin-bottom:22px}
+.zones label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);cursor:pointer;min-height:48px}
+.zones input{accent-color:#b7f36b;width:18px;height:18px}
+.zones label span:first-child{display:flex;gap:10px;align-items:center}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{border:1px solid rgba(255,255,255,.25);background:transparent;border-radius:12px;padding:10px 14px;min-height:44px;font-size:14px}
+.slots button[aria-pressed=true]{background:#b7f36b;color:#0f2a1e;border-color:#b7f36b}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.okline{margin-top:16px;font-size:14px;color:#b7f36b;min-height:1.4em}
+@media(max-width:860px){#entrega .grid{grid-template-columns:1fr}}
+
+/* dates */
+#fechas{background:#ffe9f0;color:#3b0a1f}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.date{border-radius:26px;padding:26px;min-height:300px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.date img{position:absolute;right:-30px;bottom:-30px;width:62%;opacity:.95;transform:rotate(-10deg)}
+.date .d{font:600 64px/.9 Fraunces,serif;letter-spacing:-.04em}
+.date .m{font-size:15px;opacity:.85}
+.date h3{font:600 26px/1.1 Fraunces,serif;margin:auto 0 6px;max-width:60%}
+.date .left{font-size:14px;max-width:60%}
+.remind{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.remind input{border:1px solid #f0b9cb;border-radius:99px;padding:12px 18px;min-height:48px;background:#fff;font-size:16px;flex:1 1 220px}
+.remind .btn{background:#3b0a1f;color:#ffe9f0}
+
+footer{background:#0d0204;color:#f3e3df;padding:60px clamp(16px,5vw,72px) 110px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .big{font:600 clamp(48px,9vw,120px)/.9 Fraunces,serif;letter-spacing:-.04em}
+footer p{opacity:.7;max-width:420px}
+.made{font-size:13px;opacity:.55;margin-top:30px}
+
+/* whatsapp + drawer */
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#06301a;border-radius:99px;padding:0 18px 0 14px;height:56px;display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.wa svg{width:26px;height:26px}
+@media(max-width:600px){.wa span{display:none}.wa{padding:0 15px}}
+#drawer{position:fixed;inset:0;z-index:80;display:none}
+#drawer.open{display:block}
+#drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#drawer aside{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fffaf6;color:#2b0d14;padding:24px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+#drawer h3{font:600 30px/1 Fraunces,serif;margin:0}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid #f0dcd6;padding:10px 0}
+.line img{width:56px;height:56px;object-fit:contain}
+.line small{display:block;opacity:.65;font-size:13px}
+.line button{border:0;background:none;text-decoration:underline;font-size:13px;min-height:44px}
+.sum{display:flex;justify-content:space-between;font-size:15px}
+.sum.big{font:600 24px Fraunces,serif}
+.note{font-size:13px;opacity:.65}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:#111;color:#fff;padding:12px 20px;border-radius:99px;opacity:0;transition:all .4s;z-index:90;font-size:14px;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="w"><div class="logo">Brotea</div><div class="pct" id="pct">Cortando flores… 0%</div><div class="bar"><i id="bar"></i></div></div></div>
+
+<nav class="top">
+  <a class="brand" href="#hero">Brotea<small>atelier floral</small></a>
+  <div class="links"><a href="#hero">Ramos</a><a href="#arma">Cómo lo armamos</a><a href="#builder">Arma tu ramo</a><a href="#entrega">Entregas</a><a href="#fechas">Fechas</a></div>
+  <button class="pill cartbtn" id="openCart" aria-label="Abrir carrito">Carrito <b id="cartCount">0</b></button>
+</nav>
+
+<section id="hero">
+  <div class="stage" id="stage">
+    <canvas id="petals"></canvas>
+    <div class="giant serif" id="giant">Rosa</div>
+    <div class="copy">
+      <p class="kicker"><span class="dot"></span><span id="kick">Lo más pedido · entrega hoy</span></p>
+      <h1 class="name" id="name"><span>Rosa</span><span><em>Terciopelo</em></span></h1>
+      <p class="desc" id="desc"></p>
+      <div class="buy">
+        <div class="price" id="price">$490<small>MXN · envío incluido</small></div>
+        <button class="btn" id="addHero">Agregar al carrito</button>
+        <a class="btn ghost" id="waHero" href="#">Pedir por WhatsApp</a>
+      </div>
+    </div>
+    <div class="visual" id="visual">
+      <div class="halo"></div><div class="ring"></div><div class="ring b"></div>
+      <div class="floaty" id="floaty" style="position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d"></div>
+    </div>
+    <div class="progress"><i id="prog"></i></div>
+    <div class="scrollhint">Baja para ver el siguiente ramo ↓</div>
+    <div class="picker" id="picker"></div>
+  </div>
+</section>
+
+<section id="arma">
+  <div class="stage2">
+    <div class="layers" id="layers">
+      <img src="assets/img/capa-stems.webp" alt="" data-l="0">
+      <img src="assets/img/capa-leaves.webp" alt="" data-l="1">
+      <img src="assets/img/capa-flowers.webp" alt="" data-l="2">
+      <img src="assets/img/capa-wrap.webp" alt="" data-l="3">
+      <img src="assets/img/capa-ribbon.webp" alt="Ramo de rosas rojas armado" data-l="4">
+      <div class="card-note" id="cardNote">Para ti, que haces bonito cada día. — M.</div>
+    </div>
+    <div>
+      <h2>Así se arma <em>tu ramo</em></h2>
+      <p class="lead" style="margin-bottom:26px">Cada ramo se hace a mano el mismo día que lo pides. Baja y míralo armarse.</p>
+      <ul class="steps" id="steps">
+        <li><b>Tallos frescos</b><span>Llegan del mercado de flores cada mañana y se cortan en diagonal.</span></li>
+        <li><b>Follaje</b><span>Hojas verdes que le dan cuerpo y forma redonda.</span></li>
+        <li><b>La flor protagonista</b><span>Rosas, peonías, girasoles o tulipanes, una por una.</span></li>
+        <li><b>Papel a tu gusto</b><span>Negro, kraft, rosa, blanco o lila. Doble capa para que llegue impecable.</span></li>
+        <li><b>Moño y tarjeta</b><span>Escribimos tu mensaje a mano y lo entregamos con foto de confirmación.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="builder">
+  <div class="wrap">
+    <h2>Arma tu <em>propio</em> ramo</h2>
+    <p class="lead">Elige flor por flor, el papel y lo que dirá la tarjeta. El precio se calcula solo.</p>
+    <div class="grid">
+      <div class="preview" id="preview">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" id="paperBack"></svg>
+        <div class="cluster" id="cluster"></div>
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" id="paperFront"></svg>
+        <span class="tag" id="ptag">0 flores</span>
+        <div class="mini" id="miniCard">Escribe tu mensaje…</div>
+      </div>
+      <div>
+        <p class="lbl">Flores</p>
+        <div class="flist" id="flist"></div>
+        <p class="lbl">Papel</p>
+        <div class="swatches" id="papers"></div>
+        <p class="lbl"><label for="msg">Mensaje de la tarjeta</label></p>
+        <textarea id="msg" maxlength="160" placeholder="Ej. Feliz aniversario, te quiero más que ayer."></textarea>
+        <div class="total">
+          <div class="t" id="btotal">$0<small>Incluye armado y tarjeta</small></div>
+          <button class="btn" id="addCustom">Agregar mi ramo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="entrega">
+  <div class="wrap grid">
+    <div>
+      <h2>Llega <em>hoy mismo</em></h2>
+      <p class="lead">Pide antes de las 3:00 pm y lo entregamos hoy. Te mandamos foto del ramo antes de salir.</p>
+      <div class="clock" id="clock">00:00:00<small id="clockNote">para pedir con entrega hoy</small></div>
+    </div>
+    <div class="panel">
+      <p class="lbl">¿A dónde lo enviamos?</p>
+      <div class="zones" id="zones"></div>
+      <p class="lbl">Horario de entrega</p>
+      <div class="slots" id="slots"></div>
+      <div class="okline" id="okline"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fechas">
+  <div class="wrap">
+    <h2>Fechas que <em>no se olvidan</em></h2>
+    <p class="lead">Aparta tu ramo con anticipación. En temporada alta se agotan.</p>
+    <div class="dates" id="dates"></div>
+    <form class="remind" id="remind">
+      <label for="remDate" class="lbl" style="margin:0">¿Un cumpleaños o aniversario?</label>
+      <input id="remDate" type="date" aria-label="Fecha para recordar">
+      <button class="btn" type="submit">Avísame 3 días antes</button>
+    </form>
+    <div class="okline" id="remOk" style="color:#a3134b"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><div class="big">Brotea</div><p>Atelier floral. Ramos hechos a mano, entregas el mismo día en Orizaba, Río Blanco y Córdoba.</p></div>
+    <div><p>Lunes a domingo · 9:00 a 20:00<br>Pedidos por WhatsApp y en línea</p></div>
+  </div>
+  <div class="wrap made">Página de muestra con marca inventada. Diseño y desarrollo: Seyatix.</div>
+</footer>
+
+<a class="wa" id="waFloat" href="https://wa.me/?text=Hola%20Brotea%2C%20quiero%20pedir%20un%20ramo" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg><span>Pedir por WhatsApp</span></a>
+
+<div id="drawer" aria-hidden="true">
+  <div class="shade" id="shade"></div>
+  <aside role="dialog" aria-label="Tu pedido">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Tu pedido</h3><button class="pill" id="closeCart" style="border-color:#2b0d14">Cerrar</button></div>
+    <div id="lines"></div>
+    <div class="sum"><span>Entrega</span><span id="sDel">Elige zona</span></div>
+    <div class="sum big"><span>Total</span><span id="sTot">$0</span></div>
+    <a class="btn" id="sendWa" href="#" target="_blank" rel="noopener" style="justify-content:center;background:#25d366;color:#06301a">Enviar pedido por WhatsApp</a>
+    <p class="note">En la versión real, el pedido llega al WhatsApp de la florería y a su panel de pedidos.</p>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+n.toLocaleString('es-MX');
+const PRODUCTS=[
+ {id:'rose',img:'ramo-rose',name:['Rosa','Terciopelo'],giant:'Rosa',price:490,kick:'Lo más pedido · entrega hoy',bg:'#2a0509',ink:'#fbe9e6',acc:'#e0b46a',soft:'rgba(255,255,255,.08)',glow:'#b3122a',petal:['#9a0c22','#6e0716','#c21a36'],
+  desc:'14 rosas rojas de tallo largo, envueltas en papel negro con moño dorado. Para decir lo que no cabe en un mensaje.'},
+ {id:'peony',onacc:'#f7d9dc',img:'ramo-peony',name:['Peonía','Nube'],giant:'Peonía',price:890,kick:'Temporada · edición limitada',bg:'#f7d9dc',ink:'#3b0f1d',acc:'#3b0f1d',soft:'rgba(59,15,29,.07)',glow:'#ffffff',petal:['#f6b9c8','#f79c90','#fde1e8'],
+  desc:'Peonías rosas y coral con rosas pastel. Suaves, enormes y con ese olor que llena la casa.'},
+ {id:'sun',onacc:'#f4b400',img:'ramo-sun',name:['Girasol','Domingo'],giant:'Sol',price:380,kick:'Para alegrar a alguien',bg:'#f4b400',ink:'#2a1606',acc:'#2a1606',soft:'rgba(42,22,6,.08)',glow:'#fff3b0',petal:['#ffc61a','#f7b500','#e09a00'],
+  desc:'10 girasoles en papel kraft. El ramo que se regala sin motivo y siempre funciona.'},
+ {id:'tulip',img:'ramo-tulip',name:['Tulipán','Medianoche'],giant:'Tulipán',price:690,kick:'Importados · pocas piezas',bg:'#1e0d33',ink:'#efe4ff',acc:'#ff7ab6',soft:'rgba(255,255,255,.08)',glow:'#6b2fa0',petal:['#6b2fa0','#e23f86','#a070d8'],
+  desc:'15 tulipanes morados y rosas. Elegantes, modernos y perfectos para una disculpa bien hecha.'},
+ {id:'mari',onacc:'#ff6a13',img:'ramo-mari',name:['Cempasúchil','Ofrenda'],giant:'Flor',price:220,kick:'Día de Muertos · temporada',bg:'#ff6a13',ink:'#24082f',acc:'#24082f',soft:'rgba(36,8,47,.1)',glow:'#ffd27a',petal:['#f97316','#ffb020','#c2410c'],
+  desc:'14 flores de cempasúchil en papel morado con moño rosa mexicano. Para la ofrenda o para recordar bonito.'},
+];
+const FLOWERS=[
+ {k:'rose',n:'Rosa roja',p:30},{k:'rosePink',n:'Rosa rosa',p:30},{k:'roseWhite',n:'Rosa blanca',p:30},
+ {k:'peony',n:'Peonía',p:90},{k:'peonyCoral',n:'Peonía coral',p:90},{k:'sunflower',n:'Girasol',p:35},
+ {k:'tulip',n:'Tulipán morado',p:45},{k:'tulipPink',n:'Tulipán rosa',p:45},{k:'marigold',n:'Cempasúchil',p:12}];
+const PAPERS=[{k:'kraft',n:'Kraft',c:'#b98a5c',c2:'#d9b48a',p:0},{k:'negro',n:'Negro',c:'#1c1515',c2:'#3a2b28',p:25},{k:'rosa',n:'Rosa',c:'#f1c4cc',c2:'#f8dde2',p:25},{k:'blanco',n:'Blanco',c:'#f4efe8',c2:'#ffffff',p:25},{k:'lila',n:'Lila',c:'#c9b2ea',c2:'#e4d8f6',p:25}];
+const ZONES=[{n:'Orizaba centro',c:0,t:'2 h'},{n:'Río Blanco',c:40,t:'2 h'},{n:'Nogales',c:50,t:'2 h 30 min'},{n:'Ixtaczoquitlán',c:50,t:'2 h 30 min'},{n:'Córdoba',c:100,t:'3 h'}];
+const SLOTS=[[10,12],[12,14],[14,16],[16,18],[18,20]];
+
+/* ---------- loader with real progress ---------- */
+const preload=[...PRODUCTS.map(p=>'assets/img/'+p.img+'.webp'),...FLOWERS.map(f=>'assets/img/flor-'+f.k+'.webp'),...['stems','leaves','flowers','wrap','ribbon'].map(l=>'assets/img/capa-'+l+'.webp')];
+let loaded=0;
+const bump=()=>{loaded++;const p=Math.round(loaded/preload.length*100);$('pct').textContent='Cortando flores… '+p+'%';$('bar').style.width=p+'%';if(loaded>=preload.length)setTimeout(()=>$('loader').classList.add('done'),350)};
+preload.forEach(src=>{const i=new Image();i.onload=i.onerror=bump;i.src=src});
+setTimeout(()=>$('loader').classList.add('done'),6000);
+
+/* ---------- cart ---------- */
+let cart=[];let zone=null,slot=null;
+try{const s=JSON.parse(localStorage.getItem('brotea-cart')||'[]');if(Array.isArray(s))cart=s}catch(e){}
+const save=()=>{try{localStorage.setItem('brotea-cart',JSON.stringify(cart))}catch(e){}};
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+function renderCart(){
+  $('cartCount').textContent=cart.length;
+  $('lines').innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><img src="assets/img/${c.img}.webp" alt=""><div>${esc(c.name)}<small>${esc(c.detail)}</small></div><div style="text-align:right">${fmt(c.price)}<br><button data-rm="${i}">Quitar</button></div></div>`).join(''):'<p class="note">Tu carrito está vacío. Elige un ramo o arma el tuyo.</p>';
+  const sub=cart.reduce((a,c)=>a+c.price,0);const del=zone==null?0:ZONES[zone].c;
+  $('sDel').textContent=zone==null?'Elige zona abajo':(del?fmt(del):'Gratis')+' · '+ZONES[zone].n+(slot!=null?' · '+SLOTS[slot][0]+':00–'+SLOTS[slot][1]+':00':'');
+  $('sTot').textContent=fmt(sub+del);
+  const txt='Hola Brotea, quiero hacer este pedido:\n'+cart.map(c=>'• '+c.name+' ('+c.detail+') '+fmt(c.price)).join('\n')+(zone!=null?'\nEntrega: '+ZONES[zone].n+(slot!=null?', '+SLOTS[slot][0]+':00 a '+SLOTS[slot][1]+':00':''):'')+'\nTotal: '+fmt(sub+del);
+  $('sendWa').href='https://wa.me/?text='+encodeURIComponent(txt);
+  save();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('lines').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cart.splice(+b.dataset.rm,1);renderCart()}});
+const openCart=()=>{$('drawer').classList.add('open');$('drawer').setAttribute('aria-hidden','false')};
+const closeCart=()=>{$('drawer').classList.remove('open');$('drawer').setAttribute('aria-hidden','true')};
+$('openCart').onclick=openCart;$('closeCart').onclick=closeCart;$('shade').onclick=closeCart;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+
+/* ---------- hero ---------- */
+let cur=-1;
+const picker=$('picker');
+picker.innerHTML=PRODUCTS.map((p,i)=>`<button data-i="${i}" aria-current="false"><img src="assets/img/${p.img}.webp" alt=""><span>${p.name[0]} ${p.name[1]}</span></button>`).join('');
+const floaty=$('floaty');
+function setProduct(i){
+  if(i===cur)return;const prev=cur;cur=i;const p=PRODUCTS[i];
+  const r=document.documentElement.style;
+  r.setProperty('--bg',p.bg);r.setProperty('--ink',p.ink);r.setProperty('--acc',p.acc);r.setProperty('--soft',p.soft);r.setProperty('--glow',p.glow);r.setProperty('--onacc',p.onacc||'#140707');P.forEach(q=>q.c=p.petal[Math.floor(Math.random()*p.petal.length)]);
+  const nm=$('name');nm.classList.toggle('long',p.name[0].length>9);[...nm.children].forEach(s=>s.classList.add('out'));
+  setTimeout(()=>{nm.innerHTML=`<span class="out">${p.name[0]}</span><span class="out"><em>${p.name[1]}</em></span>`;requestAnimationFrame(()=>requestAnimationFrame(()=>[...nm.children].forEach((s,j)=>setTimeout(()=>s.classList.remove('out'),j*90))))},prev<0?0:260);
+  $('desc').textContent=p.desc;$('kick').textContent=p.kick;$('giant').textContent=p.giant;
+  $('price').innerHTML=fmt(p.price)+'<small>MXN · envío incluido en Orizaba</small>';
+  $('waHero').href='https://wa.me/?text='+encodeURIComponent('Hola Brotea, quiero el ramo '+p.name.join(' ')+' de '+fmt(p.price));
+  [...picker.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));
+  const old=floaty.querySelector('.bq:not(.leave)');
+  if(old){old.classList.add('leave');setTimeout(()=>old.remove(),1000)}
+  const im=new Image();im.className='bq enter';im.src='assets/img/'+p.img+'.webp';im.alt='Ramo '+p.name.join(' ');floaty.appendChild(im);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.remove('enter')));
+  petalColors=p.petal;
+}
+const hero=$('hero');
+function heroProgress(){const r=hero.getBoundingClientRect();const tot=hero.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/tot))}
+picker.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;const tot=hero.offsetHeight-innerHeight;scrollTo({top:hero.offsetTop+tot*(i+0.5)/PRODUCTS.length,behavior:'smooth'})});
+$('addHero').onclick=()=>{const p=PRODUCTS[cur];cart.push({name:'Ramo '+p.name.join(' '),detail:'Ramo de la casa',price:p.price,img:p.img});renderCart();toast('Agregado: '+p.name.join(' '))};
+
+/* mouse tilt */
+$('visual').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;floaty.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`});
+$('visual').addEventListener('pointerleave',()=>floaty.style.transform='');
+
+/* petals */
+const cv=$('petals'),cx=cv.getContext('2d');let petalColors=PRODUCTS[0].petal;let P=[];
+function sizeCv(){cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio}
+const ro=new ResizeObserver(sizeCv);ro.observe(cv);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function spawn(){return{x:Math.random(),y:-0.05-Math.random()*0.3,s:8+Math.random()*14,r:Math.random()*6,vr:(Math.random()-.5)*0.04,vx:(Math.random()-.3)*0.0012,vy:0.0012+Math.random()*0.0018,c:petalColors[Math.floor(Math.random()*petalColors.length)],w:Math.random()*6}}
+for(let i=0;i<26;i++){const p=spawn();p.y=Math.random();P.push(p)}
+function tick(t){
+  cx.clearRect(0,0,cv.width,cv.height);const W=cv.width,H=cv.height,d=devicePixelRatio;
+  for(const p of P){p.y+=p.vy;p.x+=p.vx+Math.sin(t/900+p.w)*0.0006;p.r+=p.vr;if(p.y>1.08){Object.assign(p,spawn())}
+    cx.save();cx.translate(p.x*W,p.y*H);cx.rotate(p.r);cx.scale(1,Math.abs(Math.sin(t/700+p.w))*.7+.3);
+    const s=p.s*d;const g=cx.createLinearGradient(0,-s,0,s);g.addColorStop(0,p.c);g.addColorStop(1,'rgba(0,0,0,.25)');cx.fillStyle=p.c;
+    cx.beginPath();cx.moveTo(0,-s);cx.bezierCurveTo(s*.9,-s*.6,s*.7,s*.7,0,s);cx.bezierCurveTo(-s*.7,s*.7,-s*.9,-s*.6,0,-s);cx.fill();cx.fillStyle=g;cx.globalAlpha=.35;cx.fill();cx.restore()}
+  if(!reduce)requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- assembly ---------- */
+const arma=$('arma'),layers=[...document.querySelectorAll('#layers img')],stepsEl=[...document.querySelectorAll('#steps li')];
+const FROM=[[0,60,0,.9],[ -40,-20,-25,.8],[0,-70,10,.7],[50,40,15,.85],[0,30,-30,.6]];
+function armaUpdate(){
+  const r=arma.getBoundingClientRect();const tot=arma.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/tot));
+  const n=layers.length;let curStep=0;
+  layers.forEach((im,i)=>{const a=Math.min(1,Math.max(0,(p*1.15-i/n)*n));const e=1-Math.pow(1-a,3);const f=FROM[i];
+    im.style.opacity=e;im.style.transform=`translate(${(1-e)*f[0]}%,${(1-e)*f[1]}%) rotate(${(1-e)*f[2]}deg) scale(${f[3]+(1-f[3])*e})`;if(a>0.15)curStep=i});
+  stepsEl.forEach((li,i)=>{li.classList.toggle('on',i<=curStep);li.classList.toggle('cur',i===curStep)});
+  $('cardNote').classList.toggle('on',p>0.9);
+}
+
+/* ---------- builder ---------- */
+const qty={};FLOWERS.forEach(f=>qty[f.k]=0);qty.rose=5;qty.roseWhite=2;qty.peony=2;let paper=1;
+$('flist').innerHTML=FLOWERS.map(f=>`<div class="fitem"><img src="assets/img/flor-${f.k}.webp" alt=""><div class="n">${f.n}</div><div class="p">${fmt(f.p)} c/u</div><div class="qty"><button data-k="${f.k}" data-d="-1" aria-label="Quitar ${f.n}">−</button><output id="q-${f.k}">0</output><button data-k="${f.k}" data-d="1" aria-label="Agregar ${f.n}">+</button></div></div>`).join('');
+$('papers').innerHTML=PAPERS.map((p,i)=>`<button data-p="${i}" aria-pressed="false"><i style="background:${p.c}"></i>${p.n}${p.p?' +'+fmt(p.p):''}</button>`).join('');
+$('flist').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;const total=Object.values(qty).reduce((a,b)=>a+b,0);const d=+b.dataset.d;if(d>0&&total>=30){toast('Máximo 30 flores por ramo');return}qty[k]=Math.max(0,qty[k]+d);renderBuilder()});
+$('papers').addEventListener('click',e=>{const b=e.target.closest('button');if(b){paper=+b.dataset.p;renderBuilder()}});
+$('msg').addEventListener('input',()=>{$('miniCard').textContent=$('msg').value||'Escribe tu mensaje…'});
+function cone(front){const p=PAPERS[paper];
+  if(!front)return `<path d="M70 250 Q200 170 330 250 L215 470 L185 470 Z" fill="${p.c2}"/><path d="M60 255 L120 200 L200 470 Z" fill="${p.c}" opacity=".9"/><path d="M340 255 L280 200 L200 470 Z" fill="${p.c}" opacity=".8"/>`;
+  return `<path d="M62 285 Q200 330 338 285 L222 468 L178 468 Z" fill="${p.c}"/><path d="M62 285 L150 300 L200 468 Z" fill="#000" opacity=".08"/><path d="M200 300 Q270 300 338 285 L210 468 Z" fill="#fff" opacity=".07"/><rect x="176" y="398" width="48" height="14" rx="4" fill="#c9a46a"/><path d="M200 405 q-30 -24 -40 2 q10 18 40 -2 q30 -24 40 2 q-10 18 -40 -2" fill="#c9a46a"/><path d="M196 410 l-14 46 l8 -3 M204 410 l14 46 l-8 -3" stroke="#c9a46a" stroke-width="6" fill="none"/>`}
+function renderBuilder(){
+  FLOWERS.forEach(f=>$('q-'+f.k).textContent=qty[f.k]);
+  [...$('papers').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===paper));
+  const list=[];FLOWERS.forEach(f=>{for(let i=0;i<qty[f.k];i++)list.push(f.k)});
+  // interleave for a natural mix
+  const mixed=[];const buckets=FLOWERS.map(f=>list.filter(k=>k===f.k));let any=true;while(any){any=false;for(const b of buckets)if(b.length){mixed.push(b.pop());any=true}}
+  const n=mixed.length;const GA=Math.PI*(3-Math.sqrt(5));const size=Math.max(24,40-n*0.55);
+  const pos=mixed.map((k,i)=>{const r=Math.sqrt((i+.5)/Math.max(n,1));const a=i*GA;return{k,x:50+Math.cos(a)*r*30,y:44+Math.sin(a)*r*13-(1-r)*6,i}}).sort((a,b)=>a.y-b.y);
+  $('cluster').innerHTML=pos.map(p=>`<img src="assets/img/flor-${p.k}.webp" alt="" style="width:${size}%;left:${p.x-size/2}%;top:${p.y-size*0.42}%">`).join('');
+  $('paperBack').innerHTML=n?cone(false):'';$('paperFront').innerHTML=n?cone(true):'';
+  $('ptag').textContent=n+(n===1?' flor':' flores');
+  $('btotal').innerHTML=fmt(builderPrice())+'<small>Incluye armado, papel y tarjeta</small>';
+}
+function builderPrice(){const n=Object.values(qty).reduce((a,b)=>a+b,0);if(!n)return 0;return 60+PAPERS[paper].p+FLOWERS.reduce((a,f)=>a+qty[f.k]*f.p,0)}
+$('addCustom').onclick=()=>{const n=Object.values(qty).reduce((a,b)=>a+b,0);if(!n){toast('Agrega al menos una flor');return}
+  const parts=FLOWERS.filter(f=>qty[f.k]).map(f=>qty[f.k]+' '+f.n.toLowerCase());const main=FLOWERS.filter(f=>qty[f.k]).sort((a,b)=>qty[b.k]-qty[a.k])[0];
+  cart.push({name:'Ramo a tu medida',detail:parts.join(', ')+' · papel '+PAPERS[paper].n.toLowerCase()+($('msg').value?' · tarjeta: "'+$('msg').value+'"':''),price:builderPrice(),img:'flor-'+main.k});renderCart();toast('Tu ramo está en el carrito');openCart()};
+
+/* ---------- delivery ---------- */
+$('zones').innerHTML=ZONES.map((z,i)=>`<label><span><input type="radio" name="zona" id="z${i}" value="${i}">${z.n}</span><span>${z.c?fmt(z.c):'Gratis'} · ${z.t}</span></label>`).join('');
+$('zones').addEventListener('change',e=>{zone=+e.target.value;msgDel();renderCart()});
+function renderSlots(){const h=new Date().getHours()+new Date().getMinutes()/60;const late=h>=15;
+  $('slots').innerHTML=SLOTS.map((s,i)=>`<button data-s="${i}" aria-pressed="${slot===i}" ${(!late&&s[0]<h+2)?'disabled':''}>${late?'Mañana ':'Hoy '}${s[0]}:00–${s[1]}:00</button>`).join('')}
+$('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;slot=+b.dataset.s;renderSlots();msgDel();renderCart()});
+function msgDel(){if(zone==null){$('okline').textContent=slot!=null?'Ahora elige la zona.':'';return}const z=ZONES[zone];$('okline').textContent='Listo: '+z.n+', '+(z.c?fmt(z.c):'envío gratis')+(slot!=null?', de '+SLOTS[slot][0]+':00 a '+SLOTS[slot][1]+':00':'. Elige un horario.')}
+function clock(){const now=new Date();const cut=new Date(now);cut.setHours(15,0,0,0);let note='para pedir con entrega hoy';if(now>=cut){cut.setDate(cut.getDate()+1);note='para la entrega de mañana (hoy ya cerramos rutas)'}
+  const d=Math.max(0,cut-now)/1000;const p=n=>String(Math.floor(n)).padStart(2,'0');$('clock').firstChild.nodeValue=p(d/3600)+':'+p(d%3600/60)+':'+p(d%60);$('clockNote').textContent=note}
+setInterval(clock,1000);clock();renderSlots();
+
+/* ---------- dates ---------- */
+function nextDate(m,d){const t=new Date();t.setHours(0,0,0,0);let x=new Date(t.getFullYear(),m-1,d);if(x<t)x=new Date(t.getFullYear()+1,m-1,d);return Math.round((x-t)/864e5)}
+const DATES=[{d:14,m:2,mn:'febrero',t:'San Valentín',img:'ramo-rose',bg:'#a3134b',ink:'#fff0f5'},{d:10,m:5,mn:'mayo',t:'Día de las Madres',img:'ramo-peony',bg:'#f7c6d4',ink:'#3b0a1f'},{d:2,m:11,mn:'noviembre',t:'Día de Muertos',img:'ramo-mari',bg:'#3a1a52',ink:'#ffd9b0'},{d:21,m:3,mn:'marzo',t:'Primavera',img:'ramo-sun',bg:'#f4b400',ink:'#2a1606'}];
+$('dates').innerHTML=DATES.map(x=>{const n=nextDate(x.m,x.d);return `<div class="date" style="background:${x.bg};color:${x.ink}"><div class="d">${x.d}</div><div class="m">de ${x.mn}</div><img src="assets/img/${x.img}.webp" alt=""><h3>${x.t}</h3><div class="left">${n===0?'¡Es hoy!':'Faltan '+n+' días'}</div></div>`}).join('');
+$('remind').addEventListener('submit',e=>{e.preventDefault();const v=$('remDate').value;if(!v){$('remOk').textContent='Elige una fecha primero.';return}const [y,m,d]=v.split('-');$('remOk').textContent='Listo. En la versión real te llega un WhatsApp 3 días antes del '+(+d)+'/'+(+m)+'.';try{localStorage.setItem('brotea-reminder',v)}catch(e){}});
+
+/* ---------- scroll ---------- */
+function onScroll(){const p=heroProgress();$('prog').style.width=p*100+'%';setProduct(Math.min(PRODUCTS.length-1,Math.floor(p*PRODUCTS.length)));armaUpdate()}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+setProduct(0);onScroll();renderBuilder();renderCart();
+window.__brotea={setProduct,PRODUCTS};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#msg,#remDate').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

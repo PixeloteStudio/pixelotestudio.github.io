@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo cafetería Grano Lento</title>
+<meta name="claude:search" content="Demo de web y app para una cafetería: escaparate con menú, horario y ubicación, pedido donde el cliente arma su bebida en una taza 3D que se llena con cada opción, tarjeta de sellos digital con ruleta de premio y café de cumpleaños, y un panel para la dueña con pedidos en barra, clientes que no han vuelto y promo de horas flojas. Colores café, crema y rojo cereza, letra redondeada, pensada para celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--esp:#24150e;--esp2:#3a2418;--cream:light-dark(#f6ecdf,#1b120d);--card:light-dark(#fffaf3,#2a1c14);--ink:light-dark(#2a1810,#f5e9dc);--soft:light-dark(#7a5a46,#c9ad96);--line:light-dark(#e6d4c0,#45302300);
+--red:#e03a45;--car:#e2a04f;--ok:#2f8f5b;--mood:#c88a55;--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:72px}
+body{background:var(--cream);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,6vw,46px)}h3{font-size:21px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.band{padding-block:clamp(36px,6vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn.red{background:var(--red);color:#fff}
+.btn.cream{background:#f6ecdf;color:#24150e}
+.btn.ghost{border:2px solid currentColor}
+.btn.dark{background:var(--esp);color:#f6ecdf}
+.note{font-size:13px;color:var(--soft)}
+.pro{display:inline-block;font:700 12px/1 Nunito,sans-serif;background:var(--car);color:#24150e;border-radius:6px;padding:4px 7px;vertical-align:middle;margin-left:6px}
+.view{display:none}.view.on{display:block}
+/* top bar */
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);padding-top:max(10px,env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--esp) 92%,transparent);backdrop-filter:blur(10px);color:#f6ecdf}
+.logo{display:flex;align-items:center;gap:10px;font:600 22px/1 Fredoka,sans-serif;text-decoration:none;color:inherit}
+.logo svg{width:34px;height:34px}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;color:inherit;text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;opacity:.78}
+.tabs a svg{width:22px;height:22px;display:none}
+.tabs a[aria-current=page]{background:#f6ecdf;color:#24150e;opacity:1}
+.demo{font-size:13px;background:var(--car);color:#24150e;text-align:center;padding:5px 12px;font-weight:700}
+@media(max-width:760px){
+ .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:var(--esp);padding:6px 8px;padding-bottom:max(6px,env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px #0005}
+ .tabs a{font-size:12px;padding:6px 12px;border-radius:16px;min-width:64px}
+ .tabs a svg{display:block}
+ body{padding-bottom:78px}
+}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 70% 40%,#5b3423 0%,var(--esp) 62%);color:#f6ecdf;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(54px,11vw,118px);letter-spacing:-.02em}
+.hero .lead{font-size:clamp(18px,2.4vw,22px);margin:18px 0 26px;max-width:30ch;color:#ead6c2}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px}
+.open{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;font-weight:800;font-size:14px;background:#ffffff14;border-radius:999px;padding:6px 14px}
+.open i{width:9px;height:9px;border-radius:50%;background:#5ad48a;box-shadow:0 0 0 4px #5ad48a33}
+.heroart{position:relative;aspect-ratio:1;max-height:560px;justify-self:center;width:100%}
+.heroart svg{width:100%;height:100%;overflow:visible}
+.steam path{fill:none;stroke:#f6ecdf;stroke-width:9;stroke-linecap:round;opacity:.0;animation:steam 4.5s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.4s}.steam path:nth-child(3){animation-delay:2.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(30px)}35%{opacity:.5}100%{opacity:0;transform:translateY(-70px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.heroart{order:-1;max-width:330px;margin-bottom:-24px}}
+.promo{background:var(--red);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:14px 16px;font-weight:800;text-align:center}
+.promo .btn{min-height:40px;background:#fff;color:var(--red)}
+/* menu */
+.menu{background:var(--mood);color:#fff;transition:background .6s}
+.menu .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.menu h2{margin-bottom:8px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.cats button{min-height:44px;padding:0 16px;border-radius:999px;background:#ffffff26;color:#fff;font-weight:800}
+.cats button[aria-pressed=true]{background:#fff;color:var(--esp)}
+.items{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:10px 14px 10px 10px;border-radius:18px;background:#ffffff1c;color:#fff;min-height:64px;transition:background .2s}
+.item[aria-pressed=true]{background:#fff;color:var(--esp)}
+.item b{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;display:block}
+.item small{opacity:.85;font-size:14px}
+.item .pr{font:600 19px Fredoka,sans-serif}
+.dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#0002}
+.dot svg{width:40px;height:40px}
+.feature{position:sticky;top:90px;text-align:center}
+.feature svg{width:min(100%,380px);height:auto}
+.feature h3{font-size:clamp(28px,5vw,40px);margin-top:8px}
+.feature p{margin:8px auto 18px;max-width:34ch;opacity:.9}
+@media(max-width:760px){.menu .wrap{grid-template-columns:1fr}.feature{position:static}.feature svg{width:220px}}
+/* loyalty teaser */
+.teaser .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tcard{background:var(--card);border-radius:var(--r);padding:22px;display:grid;gap:10px;align-content:start}
+.tcard .ic{width:56px;height:56px}
+.tcard h3{font-size:22px}
+.teaser h2{grid-column:1/-1;margin-bottom:6px}
+@media(max-width:760px){.teaser .wrap{grid-template-columns:1fr}}
+/* visit */
+.visit{background:var(--esp2);color:#f6ecdf}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.hours{width:100%;border-collapse:collapse;margin-top:14px;font-size:17px}
+.hours td{padding:10px 0;border-bottom:1px solid #ffffff1f}
+.hours td:last-child{text-align:right;font-weight:800}
+.hours tr.today td{color:var(--car)}
+.mapbox{border-radius:var(--r);min-height:240px;background:repeating-linear-gradient(45deg,#ffffff08 0 14px,#ffffff10 14px 28px),#2c1a11;display:grid;place-items:center;text-align:center;padding:24px;gap:10px;border:2px dashed #ffffff30}
+.mapbox svg{width:54px;height:54px}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.rev{background:var(--card);border-radius:var(--r);padding:20px;display:grid;gap:8px}
+.stars{color:var(--car);font-size:18px;letter-spacing:2px}
+@media(max-width:760px){.revs{grid-template-columns:1fr}}
+footer{background:var(--esp);color:#d9c3ad;font-size:14px;text-align:center}
+/* ORDER */
+.order{min-height:calc(100dvh - 60px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--cream)}
+.stage{position:relative;background:var(--mood);transition:background .6s;min-height:420px;overflow:hidden}
+.stage canvas,.stage .flat{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.stage .flat{display:none;place-items:center}
+.stage .flat svg{width:min(70%,320px);height:auto}
+.stage.lite canvas{display:none}.stage.lite .flat{display:grid}
+.stagebar{position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;z-index:2}
+.seg{display:flex;background:#0003;border-radius:999px;padding:4px;backdrop-filter:blur(6px)}
+.seg button{min-height:38px;padding:0 14px;border-radius:999px;color:#fff;font-weight:800;font-size:14px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--esp)}
+.loading{position:absolute;inset:auto 0 18px;text-align:center;color:#fff;font-weight:800;z-index:2}
+.summary{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;color:#fff;text-shadow:0 1px 8px #0006}
+.summary b{font:600 clamp(24px,4vw,34px)/1.05 Fredoka,sans-serif;display:block}
+.picker{padding:18px max(4vw,16px) 24px;display:flex;flex-direction:column;gap:14px}
+.always{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 10px 10px 16px}
+.always div{flex:1}
+.always b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.steps button{min-height:44px;border-radius:14px;background:var(--card);font-weight:800;font-size:14px;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:4px}
+.steps button small{font-weight:700;font-size:12px;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.steps button[aria-current=step]{background:var(--esp);color:#f6ecdf}
+.steps button.done{color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:64px;border-radius:18px;background:var(--card);padding:10px 14px;text-align:left;display:flex;align-items:center;gap:12px;border:2px solid transparent;transition:transform .12s,border-color .2s}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.opt .sw{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px #0001}
+.opt b{display:block;font-weight:800}
+.opt small{color:var(--soft);font-weight:700}
+.upsell{display:flex;align-items:center;gap:12px;border:2px dashed color-mix(in srgb,var(--car) 70%,transparent);border-radius:18px;padding:10px 12px}
+.upsell div{flex:1}
+.upsell .btn{min-height:42px;padding:0 16px;background:var(--car);color:#24150e}
+.upsell .btn[aria-pressed=true]{background:var(--ok);color:#fff}
+.send{display:flex;gap:10px;align-items:center;position:sticky;bottom:0;background:var(--cream);padding-top:6px}
+.send .btn{flex:1;min-height:56px;font-size:18px}
+.total{font:600 28px Fredoka,sans-serif}
+@media(max-width:760px){.order{grid-template-columns:1fr}.stage{min-height:46vh;height:46vh}.send{bottom:74px}}
+/* LOYALTY */
+.loy{background:linear-gradient(180deg,var(--esp) 0 230px,var(--cream) 230px)}
+.loy .wrap{max-width:640px}
+.loy h2{color:#f6ecdf;margin-bottom:16px}
+.card{background:#f6ecdf;color:#24150e;border-radius:28px;padding:22px;box-shadow:0 22px 50px #0004;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--red);opacity:.12}
+.card .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .who b{font:600 24px Fredoka,sans-serif}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 14px}
+.slot{aspect-ratio:1;border-radius:50%;border:3px dashed #c9a988;display:grid;place-items:center;position:relative}
+.slot svg{width:70%;height:70%}
+.slot.on{border:0;background:var(--esp)}
+.slot.on svg{animation:drop .55s cubic-bezier(.3,1.6,.5,1) both}
+.slot.gift{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent)}
+@keyframes drop{0%{transform:translateY(-60px) scale(1.4) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.prog{height:12px;border-radius:9px;background:#e6d4c0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .6s}
+.bday{margin-top:14px;border-radius:20px;background:var(--car);color:#24150e;padding:16px;display:flex;gap:12px;align-items:center}
+.bday svg{width:48px;height:48px;flex:none}
+.bday b{font:600 20px Fredoka,sans-serif;display:block}
+.form{display:grid;gap:12px;background:var(--card);border-radius:24px;padding:20px}
+.form label{display:grid;gap:4px;font-weight:800}
+.form input,.form select{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--cream);padding:0 14px;font-size:16px}
+.form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.demobar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.demobar .btn{min-height:42px;font-size:14px;padding:0 16px;background:var(--card);color:var(--ink);border:2px dashed var(--line)}
+/* modal */
+.sheet{position:fixed;inset:0;z-index:60;background:#120a06b3;display:none;place-items:center;padding:16px}
+.sheet.on{display:grid}
+.sheet>div{background:var(--card);color:var(--ink);border-radius:28px;padding:24px;max-width:460px;width:100%;text-align:center;display:grid;gap:12px;max-height:92dvh;overflow:auto}
+.sheet h3{font-size:28px}
+.wheelbox{position:relative;width:min(78vw,320px);aspect-ratio:1;margin:6px auto}
+.wheel{width:100%;height:100%;border-radius:50%;border:8px solid var(--esp);transition:transform 4.2s cubic-bezier(.12,.75,.12,1);position:relative}
+.wheel span{position:absolute;left:50%;top:50%;transform-origin:0 0;font:700 13px/1.1 Nunito,sans-serif;color:#fff;width:42%;text-align:right;padding-right:10px}
+.wheelbox:after{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:16px solid transparent;border-top:26px solid var(--red);filter:drop-shadow(0 2px 2px #0006)}
+.hub{position:absolute;inset:40%;border-radius:50%;background:#f6ecdf;border:6px solid var(--esp);display:grid;place-items:center}
+.hub svg{width:60%}
+textarea{width:100%;min-height:110px;border-radius:14px;border:2px solid var(--line);background:var(--cream);padding:12px;font-size:16px;resize:vertical}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(30px);background:var(--esp);color:#f6ecdf;padding:12px 14px 12px 18px;border-radius:999px;font-weight:800;display:flex;gap:12px;align-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:65;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.toast button{color:var(--car);font-weight:800;min-height:36px}
+/* PANEL */
+.panel{background:light-dark(#efe4d6,#140d09)}
+.ph{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border-radius:20px;padding:16px}
+.kpi b{font:600 clamp(30px,5vw,40px)/1 Fredoka,sans-serif;display:block}
+.kpi span{font-weight:700;color:var(--soft);font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.box{background:var(--card);border-radius:24px;padding:18px;display:grid;gap:12px;margin-bottom:16px}
+.box h3{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ord{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--cream)}
+.ord svg{width:44px;height:44px}
+.ord b{font-weight:800;display:block}
+.ord small{color:var(--soft);font-weight:700}
+.ord .btn{min-height:44px;padding:0 16px;font-size:14px}
+.st-nuevo{border-left:6px solid var(--red)}.st-prep{border-left:6px solid var(--car)}.st-listo{border-left:6px solid var(--ok)}
+.empty{color:var(--soft);text-align:center;padding:14px;font-weight:700}
+.miss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.miss b{display:block}.miss small{color:var(--soft);font-weight:700}
+.miss .btn{min-height:44px;padding:0 14px;font-size:14px}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:120px}
+.bars i{display:block;background:var(--soft);border-radius:6px 6px 2px 2px;opacity:.5}
+.bars i.low{background:var(--red);opacity:1}
+.hrs{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;font-size:11px;color:var(--soft);text-align:center;font-weight:700}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.box label{display:grid;gap:4px;font-weight:800;font-size:14px}
+.box input,.box select{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--cream);padding:0 12px;font-size:16px}
+.sw2{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-weight:700}
+.tog{width:54px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:.2s}
+.tog:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0004}
+.tog[aria-checked=true]{background:var(--ok)}.tog[aria-checked=true]:after{left:26px}
+.tog.red[aria-checked=true]{background:var(--red)}
+.big{font:600 46px/1 Fredoka,sans-serif;color:var(--red)}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* extras */
+.wx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:22px;font-size:14px;font-weight:700;color:#d9c3ad}
+.wx button{min-height:36px;padding:0 12px;border-radius:999px;background:#ffffff14;color:#f6ecdf;font-weight:800;font-size:14px}
+.wx button[aria-pressed=true]{background:var(--car);color:#24150e}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sugg a{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 6px;border-radius:999px;background:#f6ecdf;color:#24150e;text-decoration:none;font-weight:800}
+.sugg a svg{width:34px;height:34px;background:#24150e;border-radius:50%;padding:3px}
+.track{display:grid;gap:10px;text-align:left}
+.tsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px;font-weight:800;color:var(--soft);text-align:center}
+.tsteps .on{color:var(--ink)}
+.tbar{height:22px;border-radius:12px;background:var(--line);overflow:hidden;position:relative}
+.tbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#7b4726,#c27b45);border-radius:12px;transition:width 1s}
+.tbar i:after{content:"";position:absolute;right:0;top:0;bottom:0;width:22px;background:#fff4e4;border-radius:12px;opacity:.8}
+.ready{background:var(--ok);color:#fff;border-radius:18px;padding:14px;font:600 22px/1.15 Fredoka,sans-serif;text-align:center}
+.pill{position:fixed;right:16px;bottom:92px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--esp);color:#f6ecdf;border-radius:999px;padding:8px 16px 8px 8px;font-weight:800;box-shadow:0 10px 30px #0005;min-height:48px}
+.pill svg{width:32px;height:32px}
+@media(min-width:761px){.pill{bottom:24px}}
+.pass{background:var(--esp);color:#f6ecdf;border-radius:24px;padding:20px;margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.pass .ring{width:86px;height:86px}
+.pass b{font:600 22px Fredoka,sans-serif;display:block}
+.pass .btn{grid-column:1/-1}
+.blk{margin-top:16px;background:var(--card);border-radius:24px;padding:18px;display:grid;gap:12px}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.badge{display:grid;justify-items:center;text-align:center;gap:4px;font-size:13px;font-weight:800;line-height:1.2}
+.badge svg{width:64px;height:64px}
+.badge.off svg{filter:grayscale(1);opacity:.35}
+.badge.off{color:var(--soft)}
+.badge small{font-weight:700;color:var(--soft);font-size:12px}
+.badge.new svg{animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}100%{transform:none}}
+.giftcard{background:linear-gradient(135deg,var(--red),#a3202b);color:#fff;border-radius:22px;padding:20px;text-align:left;display:grid;gap:6px;box-shadow:0 14px 30px #0004}
+.giftcard b{font:600 26px Fredoka,sans-serif}
+.giftcard code{font:800 20px Nunito,sans-serif;letter-spacing:.08em;background:#ffffff26;border-radius:10px;padding:4px 10px;justify-self:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;background:var(--cream);font-weight:800;border:2px solid var(--line)}
+.chips button[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--cream))}
+.sheet input{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--cream);padding:0 14px;font-size:16px;width:100%}
+.callout{display:grid;gap:8px}
+.callout .ready{font-size:clamp(22px,4vw,30px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo" id="demoNote">Demo de Seyatix · nombre, precios y datos de ejemplo</div>
+<header class="top">
+ <a class="logo" href="#inicio" aria-label="Inicio"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#e03a45"/><ellipse cx="20" cy="20" rx="8" ry="11" fill="#f6ecdf" transform="rotate(30 20 20)"/><path d="M15 12c5 4 5 12 10 16" stroke="#e03a45" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span class="bn">Grano Lento</span></a>
+ <nav class="tabs" aria-label="Secciones">
+  <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+  <a href="#pedir" data-v="pedir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2v3M12 2v3"/></svg>Pedir</a>
+  <a href="#sellos" data-v="sellos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></svg>Sellos</a>
+  <a href="#panel" data-v="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Panel</a>
+ </nav>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section class="view" id="v-inicio">
+ <div class="hero band">
+  <div class="wrap">
+   <div>
+    <span class="open" id="openNow"><i></i>Abierto ahora</span>
+    <h1 class="bn">Grano Lento</h1>
+    <p class="lead">Café de especialidad para quedarte o para llevar. Arma tu bebida en la taza, pídela desde tu mesa y junta sellos con cada visita.</p>
+    <div class="row">
+     <a class="btn red" href="#pedir">Arma tu café</a>
+     <a class="btn cream" href="#menu">Ver menú</a>
+    </div>
+    <div class="wx" id="wx"></div>
+    <div class="sugg" id="sugg"></div>
+   </div>
+   <div class="heroart" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+     <defs>
+      <linearGradient id="cupg" x1="0" x2="1"><stop offset="0" stop-color="#fffaf3"/><stop offset=".55" stop-color="#f1e2d0"/><stop offset="1" stop-color="#c9ad92"/></linearGradient>
+      <radialGradient id="latte" cx=".45" cy=".45" r=".6"><stop offset="0" stop-color="#e8c79f"/><stop offset=".7" stop-color="#b9824f"/><stop offset="1" stop-color="#7a4a2a"/></radialGradient>
+      <clipPath id="cupclip"><path d="M70 170h220l-18 120a50 50 0 0 1-50 42h-84a50 50 0 0 1-50-42z"/></clipPath>
+     </defs>
+     <ellipse cx="190" cy="352" rx="160" ry="22" fill="#000" opacity=".35"/>
+     <ellipse cx="190" cy="338" rx="150" ry="26" fill="#e9d8c4"/><ellipse cx="190" cy="332" rx="150" ry="24" fill="#fffaf3"/><ellipse cx="190" cy="330" rx="96" ry="14" fill="#e6d2bb"/>
+     <path d="M286 196c58-6 74 74 4 92" fill="none" stroke="#e8d6c1" stroke-width="22" stroke-linecap="round"/>
+     <path d="M286 196c58-6 74 74 4 92" fill="none" stroke="#fffaf3" stroke-width="14" stroke-linecap="round"/>
+     <path d="M70 170h220l-18 120a50 50 0 0 1-50 42h-84a50 50 0 0 1-50-42z" fill="url(#cupg)"/>
+     <g clip-path="url(#cupclip)"><rect x="60" y="250" width="240" height="18" fill="#e03a45"/></g>
+     <ellipse cx="180" cy="170" rx="110" ry="30" fill="#f6e9da"/>
+     <ellipse cx="180" cy="172" rx="98" ry="24" fill="url(#latte)" id="heroLatte"/>
+     <path d="M180 190c-26-12-36-22-30-30 5-7 16-4 21 3l9 10 9-10c5-7 16-10 21-3 6 8-4 18-30 30z" fill="#fbf1e4" opacity=".95"/>
+     <g class="steam"><path d="M150 140c-14-18 14-30 0-52"/><path d="M185 132c-14-18 14-30 0-52"/><path d="M220 140c-14-18 14-30 0-52"/></g>
+     <g transform="translate(300 70) rotate(18)"><ellipse rx="22" ry="30" fill="#5b3423"/><path d="M-6-24c14 14 14 34 2 48" stroke="#2a1810" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+     <g transform="translate(60 110) rotate(-30) scale(.7)"><ellipse rx="22" ry="30" fill="#7a4a2a"/><path d="M-6-24c14 14 14 34 2 48" stroke="#2a1810" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+    </svg>
+   </div>
+  </div>
+ </div>
+ <div class="promo" id="promoHome" hidden><span id="promoHomeTxt"></span><a class="btn" href="#pedir">Pedir ahora</a></div>
+
+ <div class="menu band" id="menu">
+  <div class="wrap">
+   <div class="feature" id="feature"></div>
+   <div>
+    <h2>Menú</h2>
+    <p class="note" style="color:#ffffffcc">Toca una bebida para verla. Precios de ejemplo.</p>
+    <div class="cats" id="cats"></div>
+    <div class="items" id="items"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="teaser band">
+  <div class="wrap">
+   <h2>Tu tarjeta va en tu celular</h2>
+   <div class="tcard"><svg class="ic" viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#24150e"/><ellipse cx="28" cy="28" rx="9" ry="13" fill="#e2a04f" transform="rotate(30 28 28)"/><path d="M22 18c6 5 6 15 12 20" stroke="#24150e" stroke-width="3" fill="none"/></svg><h3>9 sellos y ruleta</h3><p>Cada café suma un sello. Al llenar la tarjeta giras la ruleta: café, pan o doble sello.</p></div>
+   <div class="tcard"><svg class="ic" viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#e03a45"/><rect x="15" y="24" width="26" height="18" rx="3" fill="#f6ecdf"/><rect x="13" y="19" width="30" height="7" rx="2" fill="#fffaf3"/><path d="M28 19v23" stroke="#e03a45" stroke-width="3"/><path d="M28 19c-4-8-12-6-9 0M28 19c4-8 12-6 9 0" stroke="#f6ecdf" stroke-width="3" fill="none"/></svg><h3>Tu café de cumpleaños</h3><p>Danos tu fecha al registrarte y ese día tu café va por nuestra cuenta.</p></div>
+   <div class="tcard"><svg class="ic" viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#e2a04f"/><path d="M18 22h18v8a9 9 0 0 1-9 9 9 9 0 0 1-9-9z" fill="#24150e"/><path d="M36 25h3a3.5 3.5 0 0 1 0 7h-3" stroke="#24150e" stroke-width="3" fill="none"/></svg><h3>Lo de siempre</h3><p>Repite tu bebida favorita en un toque y recógela en barra sin hacer fila.</p></div>
+   <div style="grid-column:1/-1"><a class="btn red" href="#sellos">Sacar mi tarjeta</a></div>
+  </div>
+ </div>
+
+ <div class="visit band">
+  <div class="wrap">
+   <div>
+    <h2>Visítanos</h2>
+    <table class="hours" id="hours"></table>
+    <p class="note" style="color:#d9c3ad;margin-top:8px">Horario de ejemplo.</p>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+     <a class="btn red" id="waBtn" href="#">Escríbenos por WhatsApp</a>
+    </div>
+    <p class="note" style="color:#d9c3ad;margin-top:8px" id="waNote"></p>
+   </div>
+   <div class="mapbox">
+    <svg viewBox="0 0 24 24" fill="#e03a45"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    <b class="f" style="font-size:22px" id="addr"></b>
+    <span class="note" style="color:#d9c3ad">Aquí va el mapa de Google de la cafetería real.</span>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="wrap">
+   <h2>Lo que dicen</h2>
+   <p class="note" style="margin-top:6px">Reseñas de ejemplo. En la versión real aquí se muestran las de Google de la cafetería.</p>
+   <div class="revs">
+    <div class="rev"><span class="stars">★★★★★</span><p>Aquí va una reseña real de Google sobre el café y la atención.</p><span class="note">Cliente de ejemplo</span></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>Aquí va otra reseña real, de preferencia una que hable del lugar.</p><span class="note">Cliente de ejemplo</span></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>Y una tercera, por ejemplo sobre el pan o los precios.</p><span class="note">Cliente de ejemplo</span></div>
+   </div>
+  </div>
+ </div>
+ <footer class="band"><span class="bn">Grano Lento</span> · Demo hecha por Seyatix</footer>
+</section>
+
+<!-- ============ PEDIR ============ -->
+<section class="view" id="v-pedir">
+ <div class="order">
+  <div class="stage" id="stage">
+   <canvas id="cv" aria-label="Taza 3D de tu bebida"></canvas>
+   <div class="flat" id="flat" aria-hidden="true"></div>
+   <div class="stagebar">
+    <div class="seg" id="where"><button data-w="aqui" aria-pressed="true">Aquí</button><button data-w="llevar" aria-pressed="false">Para llevar</button></div>
+    <div class="seg"><button id="liteBtn" aria-pressed="false" title="Modo ligero para celulares lentos">Ligero</button></div>
+   </div>
+   <div class="loading" id="loading">Cargando la taza…</div>
+   <div class="summary" id="sum"></div>
+  </div>
+  <div class="picker">
+   <div class="promo" id="promoOrder" hidden style="border-radius:18px"></div>
+   <div class="always" id="always"></div>
+   <div class="steps" id="steps"></div>
+   <div class="opts" id="opts"></div>
+   <div class="upsell" id="upsell"></div>
+   <div class="send"><span class="total" id="total">$0</span><button class="btn red" id="sendBtn">Enviar a barra</button></div>
+   <p class="note">En esta demo el pedido llega a la pestaña Panel, como llegaría a la tableta de la barra.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ============ SELLOS ============ -->
+<section class="view loy band" id="v-sellos">
+ <div class="wrap" id="loyWrap"></div>
+</section>
+
+<!-- ============ PANEL ============ -->
+<section class="view panel band" id="v-panel">
+ <div class="wrap">
+  <div class="ph"><div><h2>Panel de la dueña</h2><p class="note">Así lo ve ella en su celular o en la tableta de barra. Las cifras de arriba mezclan ejemplo con lo que hagas en la demo.</p></div><button class="btn dark" id="resetBtn">Reiniciar demo</button></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div>
+    <div class="box"><h3>Pedidos en barra</h3><div id="orders" style="display:grid;gap:8px"></div></div>
+    <div class="box callout"><h3>Pantalla para clientes</h3><p class="note">Lo que ven en la tele o tableta junto a la barra cuando un pedido está listo.</p><div id="readyScreen"></div></div>
+    <div class="box"><h3>Horas flojas<span class="pro">Pro</span></h3>
+     <p class="note">Visitas por hora de un día normal (ejemplo). En rojo, las horas que conviene llenar.</p>
+     <div class="bars" id="bars"></div><div class="hrs" id="hrs"></div>
+     <div class="row3"><label>Desde<input type="time" id="pFrom"></label><label>Hasta<input type="time" id="pTo"></label></div>
+     <label>Promo que se muestra sola<input id="pTxt" maxlength="60"></label>
+     <div class="sw2">Promo activa<button class="tog" role="switch" id="pOn" aria-checked="false" aria-label="Promo activa"></button></div>
+     <div class="sw2">Ver la demo como si fuera hora floja<button class="tog red" role="switch" id="pSim" aria-checked="false" aria-label="Simular hora floja"></button></div>
+     <button class="btn red" id="pSave">Guardar promo</button>
+    </div>
+   </div>
+   <div>
+    <div class="box"><h3>Te extrañamos</h3><p class="note">Clientes con tarjeta que llevan 30 días o más sin venir (ejemplo).</p><div id="miss"></div></div>
+    <div class="box"><h3>Pases de café<span class="pro">Pro</span></h3><div style="display:flex;align-items:center;gap:14px"><span class="big" id="passCount">0</span><p id="passTxt"></p></div></div>
+    <div class="box"><h3>Cafés regalados por canjear</h3><p class="note">Cuando alguien llega con su código, la barista lo canjea aquí.</p><div id="gifts"></div></div>
+    <div class="box"><h3>Reseñas en Google</h3><div style="display:flex;align-items:center;gap:14px"><span class="big" id="revCount">0</span><p>reseñas pedidas a clientes al juntar su quinto sello.</p></div></div>
+    <div class="box"><h3>Cumpleaños de esta semana</h3><div id="bdays"></div></div>
+    <div class="box"><h3>Agotados hoy</h3><p class="note">Lo que marques aquí aparece como agotado en el pedido.</p><div id="sold"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div id="sheetBox"></div></div>
+<div class="toast" id="toast"><span id="toastTxt"></span><button id="toastBtn"></button></div>
+<a class="pill" id="pill" href="#" hidden></a>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+/* =========================================================
+   CONFIGURACIÓN: cambia aquí los datos de la cafetería real
+   ========================================================= */
+const CFG={
+ name:'Grano Lento',                 // nombre de prueba
+ whatsapp:'',                        // número con lada, ej. 522711234567
+ address:'Dirección de la cafetería',
+ hours:[['Lunes a viernes','8:00','21:00'],['Sábado','9:00','21:00'],['Domingo','9:00','15:00']],
+ stampsToPrize:9,
+ reviewAt:5,
+ reviewLink:'',                      // link de reseña de Google
+ drinks:[
+  {id:'americano',n:'Americano',p:38,cat:'cal',c:'#3a1e10',bg:'#8a4b2b',milk:'sin',d:'Espresso alargado, cuerpo ligero y limpio.'},
+  {id:'latte',n:'Latte',p:52,cat:'cal',c:'#7b4726',bg:'#c27b45',milk:'entera',foam:1,d:'Espresso con leche vaporizada y arte en la espuma.'},
+  {id:'capuchino',n:'Capuchino',p:52,cat:'cal',c:'#6a3a1d',bg:'#a5603a',milk:'entera',foam:2,d:'Mitad leche, mitad espuma, con cacao encima.'},
+  {id:'mocha',n:'Mocha',p:58,cat:'cal',c:'#4a2112',bg:'#6e2f24',milk:'entera',foam:1,d:'Espresso, chocolate y leche.'},
+  {id:'chocolate',n:'Chocolate de la casa',p:48,cat:'otr',c:'#3e1a0f',bg:'#8c3a2c',milk:'entera',foam:1,d:'Chocolate de mesa batido con leche.'},
+  {id:'matcha',n:'Matcha latte',p:58,cat:'otr',c:'#6f9a3c',bg:'#4f7a34',milk:'avena',foam:1,d:'Matcha batido con leche de avena.'},
+  {id:'cold',n:'Cold brew',p:55,cat:'fri',cold:1,c:'#2a140a',bg:'#285468',milk:'sin',d:'Café infusionado en frío por 16 horas.'},
+  {id:'frappe',n:'Frappé de caramelo',p:65,cat:'fri',cold:1,c:'#b07a45',bg:'#c97a2a',milk:'entera',whip:1,d:'Frappé con caramelo y crema batida.'}
+ ],
+ food:[
+  {id:'concha',n:'Concha',p:18,d:'Recién horneada'},{id:'croissant',n:'Croissant',p:32,d:'De mantequilla'},
+  {id:'elote',n:'Pan de elote',p:30,d:'Rebanada'},{id:'galletas',n:'Galletas de avena',p:25,d:'Dos piezas'},
+  {id:'sandwich',n:'Sándwich de pavo',p:65,d:'Pan artesanal'}
+ ],
+ upsell:'concha',
+ pass:{cups:20,price:599},           // pase mensual (precio de ejemplo)
+ weather:{                           // qué se sugiere según el clima
+  frio:{n:'Frío',drinks:['chocolate','latte'],cat:'cal',line:'Hace frío: algo calientito'},
+  lluvia:{n:'Lluvia',drinks:['mocha','capuchino'],cat:'cal',line:'Día de lluvia: café y pan'},
+  templado:{n:'Templado',drinks:['capuchino','matcha'],cat:'cal',line:'Clima templado: lo clásico'},
+  calor:{n:'Calor',drinks:['frappe','cold'],cat:'fri',line:'Hace calor: algo frío'}
+ }
+};
+const SIZES=[{id:'ch',n:'Chico',s:'8 oz',p:0,k:.86},{id:'md',n:'Mediano',s:'12 oz',p:8,k:1},{id:'gr',n:'Grande',s:'16 oz',p:15,k:1.13}];
+const MILKS=[{id:'entera',n:'Entera',p:0,c:'#fff8ee'},{id:'deslac',n:'Deslactosada',p:0,c:'#fffaf2'},{id:'almendra',n:'Almendra',p:10,c:'#f1dcc0'},{id:'avena',n:'Avena',p:10,c:'#ecd9b8'},{id:'sin',n:'Sin leche',p:0,c:null}];
+const EXTRAS=[{id:'shot',n:'Shot extra',p:12,c:'#1c0c05'},{id:'vainilla',n:'Vainilla',p:10,c:'#f3e0a8',syr:1},{id:'caramelo',n:'Caramelo',p:10,c:'#c47a22',syr:1},{id:'avellana',n:'Avellana',p:10,c:'#9a6233',syr:1}];
+const PRIZES=[['Café gratis','#e03a45'],['Concha gratis','#c27b45'],['Doble sello','#24150e'],['Café gratis','#e03a45'],['20% de descuento','#8a4b2b'],['Galletas gratis','#3a2418']];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- datos guardados (solo en este navegador) ---------- */
+const KEY='grano-lento-demo-v1';
+const SEED=()=>({client:null,stamps:0,cycles:0,redeemed:0,reviewAsked:false,reviewsAsked:23,stampsGiven:0,orders:[
+  {id:'A-25',t:Date.now()-6*60000,st:'prep',drink:'latte',size:'gr',milk:'avena',extras:['vainilla'],where:'llevar',name:'Leo',food:false},
+  {id:'A-26',t:Date.now()-2*60000,st:'nuevo',drink:'frappe',size:'md',milk:'entera',extras:[],where:'aqui',name:'Vale',food:true}],
+  seq:27,last:null,weather:'frio',pass:null,tried:[],badges:[],giftsSent:0,
+  gifts:[{code:'GL-4821',drink:'latte',from:'Pedro',to:'Lucía',st:'pend'}],promo:{on:true,from:'16:00',to:'18:00',txt:'De 4 a 6: segundo café a mitad de precio',sim:false},sold:[],missSent:[]});
+let S;
+try{S=Object.assign(SEED(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){S=SEED()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- utilidades ---------- */
+const hm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const promoActive=()=>S.promo.on&&(S.promo.sim||(nowMin()>=hm(S.promo.from)&&nowMin()<hm(S.promo.to)));
+const drinkBy=id=>CFG.drinks.find(d=>d.id===id);
+const lerp=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+let toastT;
+function toast(txt,btn,fn){$('toastTxt').textContent=txt;const b=$('toastBtn');b.textContent=btn||'';b.hidden=!btn;b.onclick=()=>{fn&&fn();$('toast').classList.remove('on')};$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),btn?5000:2800)}
+function sheet(html){$('sheetBox').innerHTML=html;$('sheet').classList.add('on')}
+function closeSheet(){$('sheet').classList.remove('on')}
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.querySelectorAll('.bn').forEach(e=>e.textContent=CFG.name);
+
+/* ---------- confeti ---------- */
+function confetti(){
+ if(reduce)return;const cv=$('confetti'),x=cv.getContext('2d');if(!x)return;cv.width=innerWidth;cv.height=innerHeight;
+ const cols=['#e03a45','#e2a04f','#f6ecdf','#7b4726','#5ad48a'];
+ const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6}));
+ let f=0;(function loop(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<150)requestAnimationFrame(loop);else x.clearRect(0,0,cv.width,cv.height)})();
+}
+
+/* ---------- dibujos pequeños ---------- */
+function cupIcon(color,cold){
+ return cold?`<svg viewBox="0 0 40 40"><path d="M11 12h18l-2.5 23h-13z" fill="#ffffff55" stroke="#ffffffaa" stroke-width="1.5"/><path d="M12.5 18h15l-1.8 16h-11.4z" fill="${color}"/><path d="M9 10h22v3H9z" fill="#ffffffcc"/><path d="M23 3l-2 9" stroke="#e03a45" stroke-width="2.5" stroke-linecap="round"/></svg>`
+ :`<svg viewBox="0 0 40 40"><path d="M29 16c6 0 6 9 0 9" stroke="#f6ecdf" stroke-width="3" fill="none"/><path d="M8 13h22l-2 16a5 5 0 0 1-5 4h-8a5 5 0 0 1-5-4z" fill="#f6ecdf"/><ellipse cx="19" cy="13" rx="11" ry="3" fill="${color}"/></svg>`;
+}
+function bigCup(d){
+ const liq=d.c, top=d.foam?lerp(d.c,'#fff4e4',.55):lerp(d.c,'#000',.15);
+ if(d.cold)return`<svg viewBox="0 0 300 300"><ellipse cx="150" cy="282" rx="80" ry="12" fill="#0003"/><path d="M95 70h110l-14 205h-82z" fill="#ffffff30" stroke="#ffffffb0" stroke-width="4"/><path d="M101 115h98l-11 156h-76z" fill="${liq}"/>${d.whip?'<circle cx="130" cy="72" r="26" fill="#fffaf3"/><circle cx="170" cy="72" r="26" fill="#fffaf3"/><circle cx="150" cy="52" r="28" fill="#fff"/><path d="M122 66c20 10 40-10 58 4" stroke="#c47a22" stroke-width="6" fill="none" stroke-linecap="round"/>':''}<rect x="112" y="140" width="26" height="26" rx="5" fill="#ffffff55" transform="rotate(12 125 153)"/><rect x="152" y="175" width="24" height="24" rx="5" fill="#ffffff45" transform="rotate(-10 164 187)"/><path d="M85 62h130v14H85z" fill="#ffffffd0" rx="6"/><path d="M168 8l-14 70" stroke="#e03a45" stroke-width="10" stroke-linecap="round"/></svg>`;
+ return`<svg viewBox="0 0 300 300"><ellipse cx="145" cy="270" rx="120" ry="18" fill="#0003"/><ellipse cx="145" cy="262" rx="112" ry="18" fill="#fffaf3"/><path d="M222 120c46-4 52 64 0 70" fill="none" stroke="#fffaf3" stroke-width="16" stroke-linecap="round"/><path d="M60 100h170l-14 120a40 40 0 0 1-40 34h-62a40 40 0 0 1-40-34z" fill="#fffaf3"/><path d="M62 118h166l-1.2 10H63.2z" fill="#e03a45"/><ellipse cx="145" cy="100" rx="85" ry="22" fill="#efe0cd"/><ellipse cx="145" cy="102" rx="76" ry="17" fill="${top}"/>${d.foam?`<path d="M145 115c-20-9-28-17-23-23 4-5 12-3 16 2l7 8 7-8c4-5 12-7 16-2 5 6-3 14-23 23z" fill="${liq}" opacity=".45"/>`:''}</svg>`;
+}
+const beanSvg=`<svg viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="12" ry="16" fill="#e2a04f" transform="rotate(30 20 20)"/><path d="M13 9c9 7 8 16 15 22" stroke="#24150e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const giftSvg=`<svg viewBox="0 0 40 40"><rect x="8" y="17" width="24" height="16" rx="3" fill="#e03a45"/><rect x="6" y="12" width="28" height="7" rx="2" fill="#e03a45"/><path d="M20 12v21" stroke="#f6ecdf" stroke-width="3"/><path d="M20 12c-4-7-11-5-8 0M20 12c4-7 11-5 8 0" stroke="#e03a45" stroke-width="3" fill="none"/></svg>`;
+
+/* ================= INICIO ================= */
+let cat=(CFG.weather[S.weather]||{}).cat||'cal',featured=((CFG.weather[S.weather]||{}).drinks||['latte'])[0];
+const CATS=[['cal','Café caliente'],['fri','Fríos'],['otr','Otras bebidas'],['pan','Para acompañar']];
+function renderMenu(){
+ $('cats').innerHTML=CATS.map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===cat}">${n}</button>`).join('');
+ const list=cat==='pan'?CFG.food.map(f=>({...f,food:1})):CFG.drinks.filter(d=>d.cat===cat);
+ $('items').innerHTML=list.map(d=>`<button class="item" data-d="${d.id}" ${d.food?'data-food="1"':''} aria-pressed="${d.id===featured}"><span class="dot">${d.food?`<svg viewBox="0 0 40 40"><path d="M6 26c0-10 6-16 14-16s14 6 14 16z" fill="#e2a04f"/><path d="M10 22c4-4 8-4 10 0 2-4 6-4 10 0" stroke="#fff4e4" stroke-width="3" fill="none"/></svg>`:cupIcon(d.c,d.cold)}</span><span><b>${esc(d.n)}${S.sold.includes(d.id)?' · agotado':''}</b><small>${esc(d.d)}</small></span><span class="pr">${money(d.p)}</span></button>`).join('');
+ const d=drinkBy(featured)||CFG.drinks[0];
+ $('feature').innerHTML=bigCup(d)+`<h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><a class="btn cream" href="#pedir" data-pre="${d.id}">Pedir ${esc(d.n.toLowerCase())}</a>`;
+ document.documentElement.style.setProperty('--mood',d.bg);
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderMenu()});
+$('items').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b||b.dataset.food)return;featured=b.dataset.d;renderMenu();if(innerWidth<760)$('feature').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+$('feature').addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(a){O.drink=null;pre=a.dataset.pre}});
+let pre=null;
+function renderHours(){
+ const day=new Date().getDay();const idx=day===0?2:day===6?1:0;
+ $('hours').innerHTML=CFG.hours.map((h,i)=>`<tr class="${i===idx?'today':''}"><td>${esc(h[0])}</td><td>${esc(h[1])} a ${esc(h[2])}</td></tr>`).join('');
+ const h=CFG.hours[idx],n=nowMin(),open=n>=hm(h[1])&&n<hm(h[2]);
+ $('openNow').innerHTML=open?`<i></i>Abierto ahora · cierra ${esc(h[2])}`:`<i style="background:#e03a45;box-shadow:none"></i>Cerrado · abre ${esc(h[1])}`;
+ $('addr').textContent=CFG.address;
+ if(CFG.whatsapp){$('waBtn').href='https://wa.me/'+CFG.whatsapp;$('waNote').textContent=''}else{$('waBtn').removeAttribute('href');$('waBtn').style.opacity=.6;$('waNote').textContent='Aquí va el WhatsApp del negocio.'}
+}
+function renderPromo(){
+ const on=promoActive();
+ $('promoHome').hidden=!on;$('promoHomeTxt').textContent=S.promo.txt;
+ $('promoOrder').hidden=!on;$('promoOrder').textContent=S.promo.txt;
+}
+function renderWeather(){
+ const W=CFG.weather,w=W[S.weather]||W.frio;
+ $('wx').innerHTML=`<span>Clima de hoy (simulado):</span>`+Object.entries(W).map(([k,v])=>`<button data-wx="${k}" aria-pressed="${k===S.weather}">${v.n}</button>`).join('');
+ $('sugg').innerHTML=`<span style="width:100%;font-weight:800;color:#ead6c2">${esc(w.line)}</span>`+w.drinks.map(id=>{const d=drinkBy(id);return`<a href="#pedir" data-pre="${d.id}">${cupIcon(d.c,d.cold)}${esc(d.n)} · ${money(d.p)}</a>`}).join('');
+}
+$('wx').addEventListener('click',e=>{const b=e.target.closest('[data-wx]');if(!b)return;S.weather=b.dataset.wx;const w=CFG.weather[S.weather];cat=w.cat;featured=w.drinks[0];save();renderWeather();renderMenu()});
+$('sugg').addEventListener('click',e=>{const a=e.target.closest('[data-pre]');if(a)pre=a.dataset.pre});
+// la taza del hero se llena al hacer scroll
+const heroL=$('heroLatte');
+addEventListener('scroll',()=>{if(cur!=='inicio')return;const k=Math.min(1,scrollY/400);heroL.setAttribute('ry',24-k*6);heroL.setAttribute('cy',172+k*10)},{passive:true});
+
+/* ================= PEDIR ================= */
+const O={drink:null,size:'md',milk:null,extras:[],where:'aqui',food:false,step:0,touched:{size:false,milk:false,extras:false}};
+const STEPS=['Bebida','Tamaño','Leche','Extras'];
+const passOn=()=>!!(S.pass&&S.pass.left>0);
+function price(o,usePass=true){const d=drinkBy(o.drink);if(!d)return 0;let p=usePass&&passOn()?0:d.p+SIZES.find(s=>s.id===o.size).p;const m=MILKS.find(m=>m.id===o.milk);if(m)p+=m.p;o.extras.forEach(x=>p+=EXTRAS.find(e=>e.id===x).p);if(o.food)p+=CFG.food.find(f=>f.id===CFG.upsell).p;return p}
+function desc(o){const d=drinkBy(o.drink);if(!d)return'';const s=SIZES.find(s=>s.id===o.size).n.toLowerCase();const m=o.milk&&o.milk!=='sin'?' · '+MILKS.find(m=>m.id===o.milk).n.toLowerCase():'';const x=o.extras.map(x=>EXTRAS.find(e=>e.id===x).n.toLowerCase());return`${d.n} ${s}${m}${x.length?' · '+x.join(', '):''}`}
+function liquidColor(o){
+ const d=drinkBy(o.drink);if(!d)return'#3a1e10';let c=d.c;
+ if(O.touched.milk||o!==O){const m=MILKS.find(m=>m.id===o.milk);if(m&&m.c)c=lerp(c,m.c,d.cold?.3:.38)}
+ if(o.extras.includes('shot'))c=lerp(c,'#1c0c05',.3);
+ const sy=o.extras.map(x=>EXTRAS.find(e=>e.id===x)).find(e=>e.syr);if(sy)c=lerp(c,sy.c,.18);
+ return c;
+}
+function level(){if(!O.drink)return 0;let l=.42;if(O.touched.size)l+=.14;if(O.touched.milk)l+=.24;else if(O.step>=2)l+=.0;return Math.min(.86,l)}
+function renderOrder(){
+ const d=drinkBy(O.drink);
+ const last=S.last&&drinkBy(S.last.drink);
+ $('always').innerHTML=last?`<div><span class="note">Lo de siempre</span><b>${esc(desc(S.last))}</b></div><button class="btn dark" id="againBtn">Pedir ${money(price(S.last))}</button>`
+  :`<div><span class="note">Lo de siempre</span><b>Tu primer pedido se guarda aquí</b></div>`;
+ $('steps').innerHTML=STEPS.map((n,i)=>{const val=i===0?(d?d.n:''):i===1&&d?SIZES.find(s=>s.id===O.size).n:i===2&&d&&O.milk?MILKS.find(m=>m.id===O.milk).n:i===3&&O.extras.length?O.extras.length+' extra'+(O.extras.length>1?'s':''):'';return`<button data-s="${i}" ${O.step===i?'aria-current="step"':''} class="${val?'done':''}" ${!d&&i>0?'disabled':''}>${n}<small>${esc(val)||'&nbsp;'}</small></button>`}).join('');
+ let opts='';
+ if(O.step===0)opts=CFG.drinks.map(x=>`<button class="opt" data-o="${x.id}" aria-pressed="${O.drink===x.id}" ${S.sold.includes(x.id)?'disabled':''}><span class="sw" style="background:${x.c}"></span><span><b>${esc(x.n)}</b><small>${S.sold.includes(x.id)?'Agotado':money(x.p)}</small></span></button>`).join('');
+ if(O.step===1)opts=SIZES.map(x=>`<button class="opt" data-o="${x.id}" aria-pressed="${O.size===x.id}"><span class="sw" style="background:var(--line);transform:scale(${x.k})"></span><span><b>${x.n}</b><small>${x.s}${x.p?' · +'+money(x.p):''}</small></span></button>`).join('');
+ if(O.step===2)opts=MILKS.map(x=>`<button class="opt" data-o="${x.id}" aria-pressed="${O.milk===x.id}"><span class="sw" style="background:${x.c||'transparent'};${x.c?'':'border:2px dashed var(--soft)'}"></span><span><b>${x.n}</b><small>${x.p?'+'+money(x.p):'Sin costo'}</small></span></button>`).join('');
+ if(O.step===3)opts=EXTRAS.map(x=>`<button class="opt" data-o="${x.id}" aria-pressed="${O.extras.includes(x.id)}"><span class="sw" style="background:${x.c}"></span><span><b>${x.n}</b><small>+${money(x.p)}</small></span></button>`).join('');
+ $('opts').innerHTML=opts;
+ const f=CFG.food.find(x=>x.id===CFG.upsell);
+ $('upsell').hidden=!d;
+ $('upsell').innerHTML=`<div><b>¿Le agregas una ${esc(f.n.toLowerCase())}?</b><br><span class="note">${esc(f.d)} · ${money(f.p)}</span></div><button class="btn" aria-pressed="${O.food}" id="upBtn">${O.food?'Agregada':'Agregar'}</button>`;
+ $('total').textContent=money(price(O));
+ $('sendBtn').textContent=passOn()&&d?'Enviar a barra · usa tu pase':'Enviar a barra';
+ $('sendBtn').disabled=!d;$('sendBtn').style.opacity=d?1:.5;
+ $('sum').innerHTML=d?`<b>${esc(d.n)}</b>${esc(desc(O).slice(d.n.length).replace(/^ /,''))}`:`<b>Arma tu bebida</b>Elige una y mira cómo se llena`;
+ document.querySelectorAll('#where button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===O.where));
+ $('where').style.visibility=d&&d.cold?'hidden':'visible';
+ $('stage').style.background=d?d.bg:'#7a4a2a';
+ cup.update();
+}
+$('opts').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b||b.disabled)return;const v=b.dataset.o;
+ if(O.step===0){const d=drinkBy(v);const changed=O.drink!==v;O.drink=v;if(changed){O.milk=d.milk;O.touched={size:false,milk:false,extras:false};O.extras=[]}cup.pour(d.c);O.step=1}
+ else if(O.step===1){O.size=v;O.touched.size=true;cup.pour(null);O.step=2}
+ else if(O.step===2){O.milk=v;O.touched.milk=true;const m=MILKS.find(m=>m.id===v);cup.pour(m.c||null);O.step=3}
+ else{const x=EXTRAS.find(e=>e.id===v);if(O.extras.includes(v))O.extras=O.extras.filter(y=>y!==v);else{if(x.syr)O.extras=O.extras.filter(y=>!EXTRAS.find(e=>e.id===y).syr);O.extras.push(v);cup.pour(x.c)}O.touched.extras=true}
+ renderOrder();
+});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;O.step=+b.dataset.s;renderOrder()});
+$('where').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;O.where=b.dataset.w;renderOrder()});
+$('upsell').addEventListener('click',e=>{if(e.target.closest('#upBtn')){O.food=!O.food;renderOrder()}});
+$('always').addEventListener('click',e=>{if(!e.target.closest('#againBtn'))return;const o=JSON.parse(JSON.stringify(S.last));const id=placeOrder(o);toast(`Pedido ${id} enviado: ${desc(o)}`,'Deshacer',()=>{S.orders=S.orders.filter(x=>x.id!==id);save();renderPanel()})});
+function placeOrder(o){
+ const id='A-'+S.seq++;S.orders.push({id,t:Date.now(),st:'nuevo',own:1,total:price(o),pass:passOn(),drink:o.drink,size:o.size,milk:o.milk,extras:o.extras,where:o.where,food:o.food,name:S.client?S.client.name:'Cliente'});
+ if(passOn()){S.pass.left--}
+ S.last={drink:o.drink,size:o.size,milk:o.milk,extras:[...o.extras],where:o.where,food:false};
+ if(!S.tried.includes(o.drink))S.tried.push(o.drink);
+ save();
+ if(S.tried.length>=5)unlock('explorer');
+ if(new Date().getHours()<9)unlock('early');
+ renderOrder();renderPill();return id;
+}
+/* ---------- seguimiento en vivo ---------- */
+const STAGE={nuevo:[1,'Recibido'],prep:[2,'Preparando'],listo:[3,'Listo'],entregado:[3,'Entregado']};
+let trackId=null;
+function trackHtml(o){
+ const d=drinkBy(o.drink),k=STAGE[o.st][0];
+ return`<div class="track"><div class="tbar"><i style="width:${k/3*100}%"></i></div><div class="tsteps">${['Recibido','Preparando','Listo'].map((n,i)=>`<span class="${i<k?'on':''}">${n}</span>`).join('')}</div>
+ ${o.st==='listo'?`<div class="ready">${o.name==='Cliente'?'Tu '+esc(d.n.toLowerCase()):esc(o.name)+', tu '+esc(d.n.toLowerCase())} está listo</div>`:o.st==='entregado'?`<div class="ready" style="background:var(--esp)">Entregado. Que lo disfrutes.</div>`:`<p class="note" style="text-align:center">La barra ya lo tiene. Te avisamos aquí cuando esté listo.</p>`}</div>`;
+}
+function openTrack(id){
+ trackId=id;const o=S.orders.find(x=>x.id===id);if(!o)return;
+ sheet(`<h3>Pedido ${esc(o.id)}</h3><p><b>${esc(desc(o))}</b>${o.food?' + '+esc(CFG.food.find(f=>f.id===CFG.upsell).n.toLowerCase()):''}</p><p class="total">${money(o.total||0)}</p><p class="note">${o.pass?'Tu bebida va con tu pase. ':''}Se paga al recoger. ${S.client?'Al entregártelo se suma tu sello.':'Saca tu tarjeta y empieza a juntar sellos.'}</p><div id="trackBox">${trackHtml(o)}</div>
+ <div style="display:grid;gap:8px"><a class="btn ghost" href="#panel" id="trackPanel">Verlo como la barista</a><button class="btn dark" id="trackClose">Cerrar</button></div>`);
+ $('trackClose').onclick=()=>{trackId=null;closeSheet()};$('trackPanel').onclick=()=>{trackId=null;closeSheet()};
+}
+function renderPill(){
+ const o=[...S.orders].reverse().find(x=>x.own&&x.st!=='entregado');
+ const p=$('pill');if(!o){p.hidden=true;return}
+ const d=drinkBy(o.drink);p.hidden=false;p.innerHTML=`${cupIcon(d.c,d.cold)}<span>${esc(d.n)}: ${STAGE[o.st][1].toLowerCase()}</span>`;
+ p.onclick=e=>{e.preventDefault();openTrack(o.id)};
+}
+// la barista de la demo avanza sola los pedidos del cliente
+setInterval(()=>{
+ let ch=false;S.orders.forEach(o=>{if(o.own&&(o.st==='nuevo'||o.st==='prep')&&Date.now()-(o.mt||o.t)>11000){o.st=o.st==='nuevo'?'prep':'listo';o.mt=Date.now();ch=true;if(o.st==='listo'){const d=drinkBy(o.drink);toast(o.name==='Cliente'?`Tu ${d.n.toLowerCase()} está listo`:`${o.name}, tu ${d.n.toLowerCase()} está listo`);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}}});
+ if(ch){save();renderPill();if(cur==='panel')renderPanel()}
+ if(trackId&&$('trackBox')){const o=S.orders.find(x=>x.id===trackId);if(o)$('trackBox').innerHTML=trackHtml(o)}
+},1000);
+$('sendBtn').addEventListener('click',()=>{
+ if(!O.drink)return;
+ O.touched.milk=true;O.touched.size=true;cup.finish();
+ const o={...O,extras:[...O.extras]};const id=placeOrder(o);const t=price(o);
+ setTimeout(()=>{
+  openTrack(id);
+  O.drink=null;O.extras=[];O.food=false;O.step=0;O.touched={size:false,milk:false,extras:false};renderOrder();
+ },reduce?0:900);
+});
+$('liteBtn').addEventListener('click',()=>{const on=!$('stage').classList.contains('lite');setLite(on)});
+function setLite(on){$('stage').classList.toggle('lite',on);$('liteBtn').setAttribute('aria-pressed',on);try{localStorage.setItem(KEY+'-lite',on?'1':'')}catch(e){}cup.update()}
+
+/* ---------- la taza: 3D con three.js, plan B en 2.5D ---------- */
+const cup=(()=>{
+ let T=null,R,scene,cam,grp,mats={},parts={},cur={level:0,col:new Array(3),target:0},stream=null,spin=0,drag=null,lidY=0,lidT=0,raf=0,visible=false;
+ let curKind='';const flatEl=$('flat');
+ function kind(){const d=drinkBy(O.drink);if(d&&d.cold)return'frio';return O.where==='llevar'?'llevar':'taza'}
+ // ----- 2.5D -----
+ function flat(){
+  const k=kind(),d=drinkBy(O.drink),lv=level(),c=liquidColor(O);
+  const top=d&&(d.foam||d.whip)&&O.touched.milk?lerp(c,'#fff4e4',.6):c;
+  const shape=k==='frio'?'M95 60h110l-14 210h-82z':k==='llevar'?'M85 60h130l-16 210h-98z':'M70 90h160l-14 140a40 40 0 0 1-40 34h-52a40 40 0 0 1-40-34z';
+  const y0=k==='taza'?264:270,h0=k==='taza'?174:210,ly=y0-h0*lv;
+  flatEl.innerHTML=`<svg viewBox="0 0 300 300"><defs><clipPath id="fc"><path d="${shape}"/></clipPath></defs><ellipse cx="150" cy="282" rx="100" ry="12" fill="#0003"/>${k==='taza'?'<path d="M224 110c46-4 52 64 0 70" fill="none" stroke="#fffaf3" stroke-width="16" stroke-linecap="round"/>':''}<path d="${shape}" fill="${k==='frio'?'#ffffff35':'#fffaf3'}" stroke="${k==='frio'?'#ffffffaa':'none'}" stroke-width="3"/><g clip-path="url(#fc)"><rect x="60" y="${ly}" width="180" height="300" fill="${c}" style="transition:y .6s"/><rect x="60" y="${ly}" width="180" height="${d&&(d.foam||d.whip)&&O.touched.milk?14:0}" fill="${top}"/></g>${k==='llevar'?'<path d="M88 150h124l-4 50h-116z" fill="#7a4a2a"/>':''}</svg>`;
+ }
+ // ----- 3D -----
+ function load(){
+  if(T!==null)return;T=false;
+  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  s.onload=()=>{try{init();T=true;$('loading').hidden=true;build();update()}catch(e){fail()}};
+  s.onerror=fail;document.body.appendChild(s);
+  setTimeout(()=>{if(T!==true&&!$('stage').classList.contains('lite'))fail()},12000);
+ }
+ function fail(){T=false;$('loading').hidden=true;$('stage').classList.add('lite');$('liteBtn').parentElement.hidden=true;update()}
+ function init(){
+  const cv=$('cv');R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+  if(R.outputEncoding!==undefined)R.outputEncoding=THREE.sRGBEncoding;
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,3.6,7.4);cam.lookAt(0,1.05,0);
+  scene.add(new THREE.HemisphereLight(0xfff4e6,0x3a2418,.85));
+  const k=new THREE.DirectionalLight(0xffffff,.9);k.position.set(3,6,4);scene.add(k);
+  const r=new THREE.DirectionalLight(0xffd7a8,.5);r.position.set(-4,3,-3);scene.add(r);
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(1.7,40),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.22}));sh.rotation.x=-Math.PI/2;sh.position.y=.001;scene.add(sh);
+  grp=new THREE.Group();scene.add(grp);
+  const ro=new ResizeObserver(resize);ro.observe($('stage'));resize();
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,s:spin}});
+  addEventListener('pointermove',e=>{if(drag)spin=drag.s+(e.clientX-drag.x)*.012});
+  addEventListener('pointerup',()=>drag=null);
+  loop();
+ }
+ function resize(){if(!R)return;const st=$('stage'),w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.8?9.6:7.4;cam.updateProjectionMatrix()}
+ const lathe=(pts,seg=48)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);
+ const PROF={
+  taza:{outer:[[0,0],[.78,0],[.86,.06],[.98,1.55],[1.02,1.6]],inner:[[.93,1.58],[.84,.16],[0,.16]],r0:.8,r1:.94,y0:.16,y1:1.58},
+  llevar:{outer:[[0,0],[.72,0],[.74,.04],[1.0,2.25],[1.05,2.3]],inner:[[.97,2.28],[.71,.08],[0,.08]],r0:.71,r1:.97,y0:.08,y1:2.25},
+  frio:{outer:[[0,0],[.7,0],[.72,.04],[1.0,2.3],[1.04,2.34]],inner:[[.98,2.32],[.69,.07],[0,.07]],r0:.69,r1:.98,y0:.07,y1:2.3}
+ };
+ function build(){
+  if(!T)return;curKind=kind();
+  while(grp.children.length)grp.remove(grp.children[0]);
+  const P=PROF[curKind];const pts=[...P.outer,...P.inner];
+  const ceramic=new THREE.MeshStandardMaterial({color:0xfffaf3,roughness:.35,metalness:0});
+  const paper=new THREE.MeshStandardMaterial({color:0xfaf3e8,roughness:.8});
+  const plastic=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.05,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false});
+  const body=new THREE.Mesh(lathe(pts),curKind==='taza'?ceramic:curKind==='llevar'?paper:plastic);
+  body.renderOrder=2;grp.add(body);
+  if(curKind==='taza'){
+   const h=new THREE.Mesh(new THREE.TorusGeometry(.38,.085,14,30,Math.PI*1.25),ceramic);h.position.set(1.06,.85,0);h.rotation.z=-Math.PI*.62;grp.add(h);
+   const band=new THREE.Mesh(new THREE.CylinderGeometry(.945,.92,.14,48,1,true),new THREE.MeshStandardMaterial({color:0xe03a45,roughness:.4}));band.position.y=1.18;band.scale.setScalar(1.035);grp.add(band);
+   const sauc=new THREE.Mesh(lathe([[0,-.06],[1.55,-.06],[1.62,.04],[1.5,.06],[.9,.0],[0,.0]]),ceramic);grp.add(sauc);
+  }
+  if(curKind==='llevar'){
+   const sl=new THREE.Mesh(new THREE.CylinderGeometry(.94,.83,.7,48,1,true),new THREE.MeshStandardMaterial({color:0x8a5532,roughness:.9,side:THREE.DoubleSide}));sl.position.y=1.15;sl.scale.setScalar(1.03);grp.add(sl);
+   const ring=new THREE.Mesh(new THREE.CylinderGeometry(.952,.93,.12,48,1,true),new THREE.MeshStandardMaterial({color:0xe03a45,roughness:.6,side:THREE.DoubleSide}));ring.position.y=1.2;ring.scale.setScalar(1.045);grp.add(ring);
+   const lid=new THREE.Mesh(lathe([[0,.22],[.3,.22],[.34,.18],[.9,.14],[1.08,.06],[1.1,0],[1.0,-.02],[0,-.02]]),new THREE.MeshStandardMaterial({color:0x24150e,roughness:.5}));
+   parts.lid=lid;lid.position.y=6;grp.add(lid);
+  }
+  if(curKind==='frio'){
+   const dome=new THREE.Mesh(new THREE.SphereGeometry(1.06,40,16,0,Math.PI*2,0,Math.PI/2),plastic.clone());dome.scale.y=.55;dome.position.y=2.34;grp.add(dome);
+   const straw=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,3.4,12),new THREE.MeshStandardMaterial({color:0xe03a45,roughness:.4}));straw.position.set(.3,2.2,.1);straw.rotation.z=-.18;grp.add(straw);
+   parts.ice=[];for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(.38,.38,.38),new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.45,roughness:.1}));c.rotation.set(i,i*2,i*.7);grp.add(c);parts.ice.push(c)}
+  }
+  mats.liq=new THREE.MeshStandardMaterial({color:0x3a1e10,roughness:.25});
+  mats.top=new THREE.MeshStandardMaterial({color:0xfff4e4,roughness:.6});
+  parts.liq=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,48),mats.liq);parts.liq.renderOrder=1;grp.add(parts.liq);
+  parts.top=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,48),mats.top);grp.add(parts.top);
+  parts.drizzle=new THREE.Mesh(new THREE.TorusGeometry(.5,.035,8,40),new THREE.MeshStandardMaterial({color:0xc47a22,roughness:.3}));parts.drizzle.rotation.x=Math.PI/2;grp.add(parts.drizzle);
+  parts.whip=new THREE.Group();[[0,0,0,.42],[.32,.06,.1,.3],[-.3,.05,-.08,.3],[.05,.3,0,.3],[0,.52,0,.18]].forEach(([x,y,z,r])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),new THREE.MeshStandardMaterial({color:0xfffaf3,roughness:.7}));m.position.set(x,y,z);parts.whip.add(m)});grp.add(parts.whip);
+  stream=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1,12),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3}));stream.visible=false;grp.add(stream);
+  cur.level=0;lidT=0;
+ }
+ function rAt(P,y){const t=(y-P.y0)/(P.y1-P.y0);return P.r0+(P.r1-P.r0)*Math.max(0,Math.min(1,t))}
+ let pourT=0,pourCol=null;
+ function apply(){
+  if(!T||!parts.liq)return;
+  const P=PROF[curKind],d=drinkBy(O.drink);
+  const lv=Math.max(.0001,cur.level),y1=P.y0+(P.y1-P.y0)*lv,h=y1-P.y0;
+  parts.liq.visible=lv>.01;
+  parts.liq.geometry.dispose();parts.liq.geometry=new THREE.CylinderGeometry(rAt(P,y1)-.005,P.r0-.005,h,48);parts.liq.position.y=P.y0+h/2;
+  mats.liq.color.set(liquidColor(O));
+  const foam=d&&(d.foam||d.whip)&&O.touched.milk;const fh=foam?(d.foam===2?.22:.1):0;
+  parts.top.visible=foam&&lv>.1;
+  if(foam){parts.top.geometry.dispose();parts.top.geometry=new THREE.CylinderGeometry(rAt(P,y1+fh)-.01,rAt(P,y1)-.005,fh,48);parts.top.position.y=y1+fh/2;mats.top.color.set(lerp(liquidColor(O),'#fff4e4',d.id==='mocha'||d.id==='chocolate'?.55:.75))}
+  const sy=O.extras.map(x=>EXTRAS.find(e=>e.id===x)).find(e=>e.syr);
+  parts.drizzle.visible=!!sy&&lv>.1&&curKind!=='frio';if(sy){parts.drizzle.material.color.set(sy.c);parts.drizzle.position.y=y1+fh+.01;parts.drizzle.scale.setScalar(rAt(P,y1)*.6)}
+  parts.whip.visible=!!(d&&d.whip&&O.touched.milk);parts.whip.position.y=Math.min(y1+.1,P.y1+.05);
+  if(parts.ice)parts.ice.forEach((c,i)=>{c.visible=lv>.15;c.position.set(Math.cos(i*1.3)*.4,Math.max(P.y0+.25,y1-.22-(i%2)*.32),Math.sin(i*1.3)*.4)});
+  const sz=SIZES.find(s=>s.id===O.size).k;grp.scale.setScalar(O.drink?sz:1);
+ }
+ function loop(){
+  raf=requestAnimationFrame(loop);
+  if(!visible||$('stage').classList.contains('lite'))return;
+  const tl=cur.target;cur.level+=(tl-cur.level)*(reduce?1:.06);
+  if(!drag)spin+=reduce?0:.004;grp.rotation.y=spin;
+  if(stream){if(pourT>0){pourT--;const P=PROF[curKind];const y1=P.y0+(P.y1-P.y0)*cur.level;stream.visible=true;const top=4.2;stream.scale.y=top-y1;stream.position.set(0,(top+y1)/2,0);stream.material.color.set(pourCol||liquidColor(O));stream.rotation.y=-spin}else stream.visible=false;
+   stream.position.x=0}
+  if(parts.lid){parts.lid.position.y+=(((lidT?PROF.llevar.y1+.04:6))-parts.lid.position.y)*.12}
+  apply();R.render(scene,cam);
+ }
+ function update(){
+  cur.target=level();
+  if($('stage').classList.contains('lite')||T===false){flat();return}
+  if(T&&kind()!==curKind){build()}
+  if(parts.lid&&!O.drink)lidT=0;
+ }
+ return{
+  show(v){visible=v;if(v){let lite='';try{lite=localStorage.getItem(KEY+'-lite')}catch(e){}if(lite)$('stage').classList.add('lite'),$('liteBtn').setAttribute('aria-pressed','true');if(!window.WebGLRenderingContext)fail();else load();resize()}},
+  update,
+  pour(c){pourCol=c;pourT=reduce?0:40},
+  finish(){cur.target=.9;if(parts.lid)lidT=1;pourT=0}
+ };
+})();
+
+/* ================= INSIGNIAS ================= */
+const BADGES=[
+ {id:'first',n:'Primer sello',d:'Sacaste tu tarjeta',c:'#e03a45',g:'<path d="M32 20l3.5 7.2 7.9 1.1-5.7 5.6 1.3 7.9-7-3.7-7 3.7 1.3-7.9-5.7-5.6 7.9-1.1z" fill="#fff"/>'},
+ {id:'explorer',n:'Explorador',d:'5 bebidas distintas',c:'#4f7a34',g:'<path d="M24 40c0-12 8-18 18-18-1 12-7 18-18 18z" fill="#fff"/><path d="M24 40l10-10" stroke="#4f7a34" stroke-width="2.5"/>',prog:()=>[Math.min(5,S.tried.length),5]},
+ {id:'early',n:'Madrugador',d:'Pediste antes de las 9',c:'#e2a04f',g:'<circle cx="32" cy="34" r="7" fill="#fff"/><path d="M32 21v4M21 34h4M39 34h4M24 26l3 3M40 26l-3 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'},
+ {id:'loyal',n:'De la casa',d:'Llenaste una tarjeta',c:'#24150e',g:'<path d="M23 25h16v8a8 8 0 0 1-16 0z" fill="#fff"/><path d="M39 28h2.5a3 3 0 0 1 0 6H39" stroke="#fff" stroke-width="2.5" fill="none"/>'},
+ {id:'generous',n:'Generoso',d:'Regalaste un café',c:'#a5603a',g:'<path d="M32 43c-10-6-13-11-11-15 2-4 8-4 11 1 3-5 9-5 11-1 2 4-1 9-11 15z" fill="#fff"/>'},
+ {id:'bday',n:'Cumpleañero',d:'Café de cumpleaños',c:'#285468',g:'<rect x="23" y="29" width="18" height="12" rx="2" fill="#fff"/><path d="M32 22v7M28 25c0-3 4-5 4-5s4 2 4 5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>'}
+];
+let newBadge=null;
+const medal=b=>`<svg viewBox="0 0 64 64"><path d="M20 4h10l4 14h-10zM44 4H34l-4 14h10z" fill="${b.c}" opacity=".7"/><circle cx="32" cy="34" r="22" fill="${b.c}"/><circle cx="32" cy="34" r="17" fill="none" stroke="#ffffff66" stroke-width="2"/>${b.g}</svg>`;
+function unlock(id){
+ if(S.badges.includes(id))return;S.badges.push(id);save();newBadge=id;
+ const b=BADGES.find(x=>x.id===id);setTimeout(()=>toast(`Nueva insignia: ${b.n}`),600);
+}
+/* ================= SELLOS ================= */
+function renderLoy(){
+ const w=$('loyWrap');
+ if(!S.client){
+  w.innerHTML=`<h2>Tu tarjeta de sellos</h2>
+  <form class="form" id="regForm">
+   <p><b class="f" style="font-size:22px">Sácala en 30 segundos</b><br><span class="note">Sin descargar nada. Solo tu nombre, tu celular y tu cumpleaños.</span></p>
+   <label>Nombre<input id="rName" autocomplete="given-name" required maxlength="30"></label>
+   <label>Celular<input id="rPhone" type="tel" inputmode="numeric" autocomplete="tel" required maxlength="14"></label>
+   <div class="two"><label>Día de cumpleaños<select id="rDay">${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('')}</select></label>
+   <label>Mes<select id="rMonth">${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'].map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}</select></label></div>
+   <button class="btn red" type="submit">Sacar mi tarjeta</button>
+   <button class="btn ghost" type="button" id="fillDemo">Llenar con datos de ejemplo</button>
+  </form>`;
+  const d=new Date();$('rMonth').value=String(d.getMonth()+1);
+  $('fillDemo').onclick=()=>{$('rName').value='Ana';$('rPhone').value='555 123 4567'};
+  $('regForm').onsubmit=e=>{e.preventDefault();S.client={name:$('rName').value.trim()||'Cliente',phone:$('rPhone').value.trim(),day:+$('rDay').value,month:+$('rMonth').value,bdayUsed:''};S.stamps=Math.max(S.stamps,1);S.stampsGiven++;save();unlock('first');renderLoy();toast('Tarjeta lista. Tu primer sello va de regalo.');renderPanel()};
+  return;
+ }
+ const c=S.client,n=CFG.stampsToPrize,d=new Date(),isB=c.day===d.getDate()&&c.month===d.getMonth()+1,yr=String(d.getFullYear());
+ const slots=Array.from({length:n+1},(_,i)=>i<n?`<div class="slot ${i<S.stamps?'on':''}" style="${i<S.stamps?`animation-delay:${i*.05}s`:''}">${i<S.stamps?beanSvg:''}</div>`:`<div class="slot gift">${giftSvg}</div>`).join('');
+ const full=S.stamps>=n;
+ w.innerHTML=`<h2>Hola, ${esc(c.name)}</h2>
+  <div class="card">
+   <div class="who"><b>${esc(CFG.name)}</b><span class="note" style="color:#7a5a46">${S.stamps} de ${n} sellos</span></div>
+   <div class="slots">${slots}</div>
+   <div class="prog"><i style="width:${Math.min(100,S.stamps/n*100)}%"></i></div>
+   <p style="margin-top:12px;font-weight:800">${full?'Llenaste tu tarjeta. Gira la ruleta para tu premio sorpresa.':`Te faltan ${n-S.stamps} para girar la ruleta de premio sorpresa.`}</p>
+   ${full?'<button class="btn red" id="spinBtn" style="width:100%;margin-top:12px">Girar la ruleta<span class="pro">Pro</span></button>':''}
+  </div>
+  ${isB&&c.bdayUsed!==yr?`<div class="bday">${giftSvg}<div><b>Feliz cumpleaños, ${esc(c.name)}</b>Hoy tu café va por nuestra cuenta. Enséñale esta pantalla a la barista.</div><button class="btn dark" id="bdayUse" style="min-height:44px;padding:0 14px">Canjear</button></div>`:''}
+  ${isB&&c.bdayUsed===yr?`<div class="bday" style="background:var(--card);color:var(--ink)">${giftSvg}<div><b>Café de cumpleaños canjeado</b>Que lo disfrutes.</div></div>`:''}
+  <p class="note" style="margin-top:14px">Cumpleaños registrado: ${c.day}/${c.month}. Ese día te llega tu café gratis.</p>
+  ${passHtml()}
+  <div class="blk"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:180px"><b class="f" style="font-size:22px">Invita un café</b><p class="note">Regálale un café a alguien. Le llega un código por WhatsApp y lo canjea en barra.</p></div><button class="btn red" id="giftBtn">Regalar un café</button></div></div>
+  <div class="blk"><b class="f" style="font-size:22px">Tus insignias</b><div class="badges">${BADGES.map(b=>{const on=S.badges.includes(b.id),pr=b.prog&&!on?b.prog():null;return`<div class="badge ${on?'':'off'} ${newBadge===b.id?'new':''}">${medal(b)}<span>${b.n}</span><small>${pr?pr[0]+' de '+pr[1]:esc(b.d)}</small></div>`}).join('')}</div></div>
+  <div class="demobar"><button class="btn" id="dStamp">Demo: sellar en barra</button><button class="btn" id="dBday">Demo: hoy es mi cumpleaños</button><button class="btn" id="dOut">Demo: borrar mi tarjeta</button></div>`;
+ newBadge=null;
+ if(full)$('spinBtn').onclick=spin;
+ $('giftBtn').onclick=giftSheet;
+ if($('passBtn'))$('passBtn').onclick=()=>{if(S.pass){S.pass=null;toast('Pase cancelado (demo)')}else{S.pass={left:CFG.pass.cups,total:CFG.pass.cups};toast('Pase activo. Tus siguientes pedidos van con el pase')}save();renderLoy();renderPanel()};
+ if($('bdayUse'))$('bdayUse').onclick=()=>{c.bdayUsed=yr;S.redeemed++;save();unlock('bday');confetti();renderLoy();renderPanel()};
+ $('dStamp').onclick=()=>addStamp();
+ $('dBday').onclick=()=>{c.day=d.getDate();c.month=d.getMonth()+1;c.bdayUsed='';save();renderLoy();confetti();renderPanel()};
+ $('dOut').onclick=()=>{S.client=null;S.stamps=0;S.reviewAsked=false;save();renderLoy()};
+}
+function passHtml(){
+ const P=CFG.pass;
+ if(!S.pass)return`<div class="pass"><svg class="ring" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="#ffffff22" stroke-width="9"/><text x="43" y="49" text-anchor="middle" fill="#f6ecdf" font-family="Fredoka" font-size="22">${P.cups}</text></svg><div><b>Pase de café<span class="pro">Pro</span></b><span style="color:#ead6c2">${P.cups} cafés al mes por ${money(P.price)}. Pides igual que siempre y no pagas en barra.</span></div><button class="btn red" id="passBtn">Activar pase (demo, sin pago)</button></div>`;
+ const k=S.pass.left/S.pass.total,L=2*Math.PI*36;
+ return`<div class="pass"><svg class="ring" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="#ffffff22" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="#e2a04f" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L*k} ${L}" transform="rotate(-90 43 43)"/><text x="43" y="50" text-anchor="middle" fill="#f6ecdf" font-family="Fredoka" font-size="24">${S.pass.left}</text></svg><div><b>Tu pase de café<span class="pro">Pro</span></b><span style="color:#ead6c2">Te quedan ${S.pass.left} de ${S.pass.total} cafés este mes.</span></div><button class="btn cream" id="passBtn">Quitar pase (demo)</button></div>`;
+}
+function giftSheet(){
+ const opts=['latte','capuchino','americano','frappe'];let pick='latte';
+ sheet(`<h3>Invita un café</h3><p class="note">Elige qué le regalas y a quién.</p>
+  <div class="chips" id="gChips">${opts.map(id=>`<button data-g="${id}" aria-pressed="${id===pick}">${esc(drinkBy(id).n)}</button>`).join('')}</div>
+  <input id="gTo" placeholder="Nombre de quien lo recibe" maxlength="24" aria-label="Nombre de quien lo recibe">
+  <button class="btn red" id="gMake">Crear regalo</button><button class="btn" id="gNo">Cancelar</button>
+  <p class="note">En la versión real el café se paga aquí en línea. En la demo no se cobra nada.</p>`);
+ $('gChips').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;pick=b.dataset.g;document.querySelectorAll('#gChips button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ $('gNo').onclick=closeSheet;
+ $('gMake').onclick=()=>{
+  const to=$('gTo').value.trim()||'un amigo',code='GL-'+(1000+Math.random()*9000|0),d=drinkBy(pick),from=S.client?S.client.name:'Alguien';
+  S.gifts.push({code,drink:pick,from,to,st:'pend'});S.giftsSent++;save();unlock('generous');renderPanel();
+  const msg=`${to}, ${from} te invitó un ${d.n.toLowerCase()} en ${CFG.name}. Enséñale este código a la barista: ${code}`;
+  $('sheetBox').innerHTML=`<div class="giftcard"><span>Un regalo para ${esc(to)}</span><b>${esc(d.n)} de ${esc(from)}</b><code>${code}</code><span style="font-size:14px">Se canjea en barra en ${esc(CFG.name)}</span></div>
+   <p style="text-align:left">${esc(msg)}</p>
+   <button class="btn red" id="gShare">Mandar por WhatsApp</button><button class="btn" id="gCopy">Copiar mensaje</button><button class="btn dark" id="gDone">Listo</button>
+   <p class="note">En la versión real el botón abre WhatsApp con este mensaje.</p>`;
+  confetti();
+  $('gShare').onclick=()=>toast('En la versión real aquí se abre WhatsApp');
+  $('gCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg).then(()=>toast('Mensaje copiado'),()=>toast('No se pudo copiar'))};
+  $('gDone').onclick=()=>{closeSheet();renderLoy()};
+ };
+}
+function addStamp(silent){
+ if(!S.client)return false;
+ if(S.stamps>=CFG.stampsToPrize){if(!silent)toast('Tarjeta llena: primero gira la ruleta');return true}
+ S.stamps++;S.stampsGiven++;save();
+ if(cur==='sellos')renderLoy();
+ if(S.stamps===CFG.reviewAt&&!S.reviewAsked){S.reviewAsked=true;S.reviewsAsked++;save();setTimeout(askReview,cur==='sellos'?700:0)}
+ else if(!silent&&S.stamps>=CFG.stampsToPrize)confetti();
+ renderPanel();return true;
+}
+function askReview(){
+ sheet(`<span class="stars" style="font-size:34px">★★★★★</span><h3>¿Te está gustando ${esc(CFG.name)}?</h3><p>Ya llevas ${CFG.reviewAt} sellos. Una reseña en Google nos ayuda muchísimo a que más gente nos encuentre.</p>
+ <div style="display:grid;gap:8px"><a class="btn red" ${CFG.reviewLink?`href="${esc(CFG.reviewLink)}"`:''} id="revGo">Escribir reseña</a><button class="btn" id="revNo">Ahora no</button></div>
+ <p class="note">${CFG.reviewLink?'':'En la versión real este botón abre la página de reseñas de Google de la cafetería.'}</p>`);
+ $('revNo').onclick=closeSheet;if(!CFG.reviewLink)$('revGo').onclick=closeSheet;
+}
+function spin(){
+ const seg=360/PRIZES.length;
+ const grad=PRIZES.map((p,i)=>`${p[1]} ${i*seg}deg ${(i+1)*seg}deg`).join(',');
+ sheet(`<h3>Premio sorpresa<span class="pro">Pro</span></h3><p class="note">Toca girar y mira qué te toca.</p>
+  <div class="wheelbox"><div class="wheel" id="wheel" style="background:conic-gradient(${grad})">${PRIZES.map((p,i)=>`<span style="transform:rotate(${i*seg+seg/2-90}deg) translateY(-50%)">${esc(p[0])}</span>`).join('')}</div><div class="hub">${beanSvg}</div></div>
+  <p class="f" style="font-size:26px;min-height:30px" id="prize"></p>
+  <button class="btn red" id="goSpin">Girar</button>`);
+ $('goSpin').onclick=()=>{
+  $('goSpin').disabled=true;const k=Math.random()*PRIZES.length|0;
+  const rot=360*6+(360-(k*seg+seg/2))+(Math.random()-.5)*seg*.6;
+  $('wheel').style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{const p=PRIZES[k][0];$('prize').textContent=p;confetti();S.stamps=p==='Doble sello'?2:0;S.redeemed++;S.cycles++;save();unlock('loyal');renderPanel();
+   $('goSpin').outerHTML=`<p class="note">${p==='Doble sello'?'Tu nueva tarjeta empieza con 2 sellos.':'Enséñale esta pantalla a la barista para canjearlo.'}</p><button class="btn dark" id="spinDone">Listo</button>`;$('spinDone').onclick=()=>{closeSheet();renderLoy()}},reduce?50:4300);
+ };
+}
+
+/* ================= PANEL ================= */
+const MISS=[{id:'m1',n:'Mariana R.',days:34,visits:12},{id:'m2',n:'Jorge P.',days:41,visits:7},{id:'m3',n:'Sofía C.',days:52,visits:20},{id:'m4',n:'Luis A.',days:63,visits:5}];
+const BDAYS=[['Carla M.','sábado'],['Diego V.','lunes']];
+const VISITS=[14,22,26,18,12,15,20,24,10,7,8,16,21,13]; // 8:00 a 21:00, ejemplo
+function ago(t){const m=Math.round((Date.now()-t)/60000);return m<1?'ahora':m<60?`hace ${m} min`:`hace ${Math.round(m/60)} h`}
+function renderPanel(){
+ const todayOrders=S.orders.length;
+ $('kpis').innerHTML=[[18+todayOrders,'pedidos hoy'],[112+S.stampsGiven,'sellos esta semana'],[9+S.redeemed,'premios canjeados'],[37+(S.client?1:0),'clientes con tarjeta']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+ const act=S.orders.filter(o=>o.st!=='entregado').sort((a,b)=>a.t-b.t);
+ const lbl={nuevo:['Nuevo','Preparar','red'],prep:['Preparando','Listo','cream'],listo:['Listo','Entregar','dark']};
+ $('orders').innerHTML=act.length?act.map(o=>{const d=drinkBy(o.drink);return`<div class="ord st-${o.st}">${cupIcon(d.c,d.cold).replace('#f6ecdf','#d8c3ad').replace('#f6ecdf','#d8c3ad')}<div><b>${esc(o.id)} · ${esc(desc(o))}${o.food?' + '+esc(CFG.food.find(f=>f.id===CFG.upsell).n.toLowerCase()):''}</b><small>${esc(o.name)} · ${o.where==='llevar'?'para llevar':'aquí'} · ${ago(o.t)} · ${lbl[o.st][0]}</small></div><button class="btn ${lbl[o.st][2]==='red'?'red':lbl[o.st][2]==='dark'?'dark':'cream'}" data-ord="${esc(o.id)}">${lbl[o.st][1]}</button></div>`}).join(''):'<div class="empty">Sin pedidos en espera. Haz uno en la pestaña Pedir.</div>';
+ $('miss').innerHTML=MISS.map(m=>{const sent=S.missSent.includes(m.id);return`<div class="miss"><div><b>${esc(m.n)}</b><small>${m.days} días sin venir · ${m.visits} visitas antes</small></div><button class="btn ${sent?'':'red'}" data-miss="${m.id}" ${sent?'disabled':''}>${sent?'Enviado':'Mandar mensaje'}</button></div>`}).join('');
+ $('revCount').textContent=S.reviewsAsked;
+ const pc=6+(S.pass?1:0);$('passCount').textContent=pc;$('passTxt').textContent=`pases activos este mes (ejemplo), ${money(pc*CFG.pass.price)} cobrados por adelantado.`;
+ const pg=S.gifts.filter(g=>g.st==='pend');
+ $('gifts').innerHTML=pg.length?pg.map(g=>`<div class="miss"><div><b>${esc(g.code)} · ${esc(drinkBy(g.drink).n)}</b><small>De ${esc(g.from)} para ${esc(g.to)}</small></div><button class="btn red" data-gift="${esc(g.code)}">Canjear</button></div>`).join(''):'<div class="empty">Sin regalos pendientes.</div>';
+ const rd=S.orders.filter(o=>o.st==='listo');
+ $('readyScreen').innerHTML=rd.length?rd.map(o=>`<div class="ready">${o.name==='Cliente'?'Pedido '+esc(o.id)+':':esc(o.name)+','} tu ${esc(drinkBy(o.drink).n.toLowerCase())} está listo</div>`).join(''):'<div class="empty">Cuando marques un pedido como listo, aquí sale el nombre del cliente.</div>';
+ $('bdays').innerHTML=BDAYS.map(b=>`<div class="miss"><div><b>${esc(b[0])}</b><small>Cumple el ${b[1]} · café gratis listo (ejemplo)</small></div></div>`).join('')+(S.client?`<div class="miss"><div><b>${esc(S.client.name)}</b><small>Cumple el ${S.client.day}/${S.client.month}</small></div></div>`:'');
+ $('sold').innerHTML=CFG.drinks.map(d=>`<div class="sw2">${esc(d.n)}<button class="tog red" role="switch" aria-checked="${S.sold.includes(d.id)}" data-sold="${d.id}" aria-label="${esc(d.n)} agotado"></button></div>`).join('');
+ const max=Math.max(...VISITS),pf=hm(S.promo.from)/60,pt=hm(S.promo.to)/60;
+ $('bars').innerHTML=VISITS.map((v,i)=>`<i class="${8+i>=pf&&8+i<pt?'low':''}" style="height:${v/max*100}%" title="${8+i}:00 · ${v} visitas"></i>`).join('');
+ $('hrs').innerHTML=VISITS.map((_,i)=>`<span>${8+i}</span>`).join('');
+}
+function loadPromoForm(){$('pFrom').value=S.promo.from;$('pTo').value=S.promo.to;$('pTxt').value=S.promo.txt;$('pOn').setAttribute('aria-checked',S.promo.on);$('pSim').setAttribute('aria-checked',S.promo.sim)}
+$('orders').addEventListener('click',e=>{
+ const b=e.target.closest('[data-ord]');if(!b)return;const o=S.orders.find(x=>x.id===b.dataset.ord);
+ o.mt=Date.now();
+ if(o.st==='nuevo')o.st='prep';else if(o.st==='prep')o.st='listo';else{o.st='entregado';const ok=S.client&&o.name===S.client.name&&addStamp(true);toast(ok?`Entregado. ${S.client.name} ya lleva ${S.stamps} sellos`:'Entregado')}
+ save();renderPanel();renderPill();
+});
+$('miss').addEventListener('click',e=>{
+ const b=e.target.closest('[data-miss]');if(!b)return;const m=MISS.find(x=>x.id===b.dataset.miss);const first=m.n.split(' ')[0];
+ sheet(`<h3>Mensaje para ${esc(first)}</h3><label style="display:grid;gap:6px;text-align:left;font-weight:800">Incentivo<select id="inc" style="min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--cream);padding:0 12px;font-size:16px"><option value="doble">Doble sello en su próxima visita</option><option value="pan">Concha gratis con su café</option><option value="desc">10% en su próximo café</option></select></label>
+ <textarea id="msgTxt"></textarea><p class="note">En la versión real este botón abre WhatsApp con el mensaje listo. Aquí solo se marca como enviado.</p>
+ <div style="display:grid;gap:8px"><button class="btn red" id="msgSend">Mandar por WhatsApp</button><button class="btn" id="msgCopy">Copiar mensaje</button></div>`);
+ const T={doble:'tu próximo café lleva doble sello',pan:'te regalamos una concha con tu café',desc:'tienes 10% en tu próximo café'};
+ const set=()=>{$('msgTxt').value=`Hola ${first}, te extrañamos en ${CFG.name}. Esta semana ${T[$('inc').value]}. Te esperamos.`};set();$('inc').onchange=set;
+ $('msgSend').onclick=()=>{S.missSent.push(m.id);save();closeSheet();renderPanel();toast(`Mensaje a ${first} marcado como enviado`)};
+ $('msgCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('msgTxt').value).then(()=>toast('Mensaje copiado'),()=>toast('No se pudo copiar'))};
+});
+$('gifts').addEventListener('click',e=>{const b=e.target.closest('[data-gift]');if(!b)return;const g=S.gifts.find(x=>x.code===b.dataset.gift);g.st='canjeado';S.redeemed++;save();renderPanel();toast(`Regalo ${g.code} canjeado`)});
+$('sold').addEventListener('click',e=>{const b=e.target.closest('[data-sold]');if(!b)return;const id=b.dataset.sold;S.sold=S.sold.includes(id)?S.sold.filter(x=>x!==id):[...S.sold,id];save();renderPanel();renderMenu()});
+['pOn','pSim'].forEach(id=>$(id).addEventListener('click',()=>{const k=id==='pOn'?'on':'sim';S.promo[k]=!S.promo[k];$(id).setAttribute('aria-checked',S.promo[k]);save();renderPromo()}));
+$('pSave').addEventListener('click',()=>{S.promo.from=$('pFrom').value||'16:00';S.promo.to=$('pTo').value||'18:00';S.promo.txt=$('pTxt').value.trim()||'Promo de la tarde';save();renderPromo();renderPanel();toast('Promo guardada')});
+$('resetBtn').addEventListener('click',()=>{const b=$('resetBtn');if(b.dataset.c){S=SEED();save();loadPromoForm();renderAll();b.textContent='Reiniciar demo';delete b.dataset.c;toast('Demo reiniciada')}else{b.dataset.c=1;b.textContent='Toca otra vez para reiniciar';setTimeout(()=>{b.textContent='Reiniciar demo';delete b.dataset.c},3000)}});
+
+/* ================= navegación ================= */
+let cur='inicio';
+const VIEWS=['inicio','pedir','sellos','panel'];
+function route(){
+ const h=location.hash.slice(1);
+ let v=VIEWS.includes(h)?h:(h==='menu'?'inicio':'inicio');
+ const prev=cur;cur=v;
+ VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='pedir'&&pre){const d=drinkBy(pre);if(d&&!S.sold.includes(d.id)){O.drink=d.id;O.milk=d.milk;O.extras=[];O.touched={size:false,milk:false,extras:false};O.step=1;cup.pour(d.c)}pre=null}
+ if(v==='pedir'){renderOrder()}
+ cup.show(v==='pedir');
+ if(v==='sellos')renderLoy();
+ if(v==='panel')renderPanel();
+ renderPromo();renderPill();
+ if(h==='menu')requestAnimationFrame(()=>$('menu').scrollIntoView());
+ else if(prev!==v)scrollTo(0,0);
+}
+function renderAll(){renderWeather();renderMenu();renderHours();renderPromo();renderOrder();renderLoy();renderPanel()}
+addEventListener('hashchange',route);
+loadPromoForm();renderAll();route();
+setInterval(()=>{if(cur==='panel'){const ae=document.activeElement;if(!ae||!ae.closest('.box')||ae.closest('#orders'))renderPanel()}},20000);
+addEventListener('storage',e=>{if(e.key===KEY){try{S=Object.assign(SEED(),JSON.parse(e.newValue))}catch(x){}renderAll()}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* Pixelote Studio: efectos 3D e interacción compartidos */
+/* Seyatix: efectos 3D e interacción compartidos */
 (function(){
 const PX={};
 const reduce=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,14 +25,14 @@ PX.logoScene=function(T){
   const rim=new T.PointLight(0xf2b134,0.9,40);rim.position.set(-6,-4,6);scene.add(rim);
   const root=new T.Group();scene.add(root);
   const logo=new T.Group();root.add(logo);
-  const P=["11110","10001","10001","11110","10000","10020"];
+  const P=["01112","10000","10000","01110","00001","00001","11110"];
   const box=rcube(T,0.9,0.62,0.12);
   const white=gloss(T,{color:0xf6f3f0,roughness:0.32});
   const gold=gloss(T,{color:0xf2b134,metalness:0.75,roughness:0.28});
   const cubes=[];let k=0;
   P.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='0')return;
     const m=new T.Mesh(box,v==='2'?gold:white);
-    const to=new T.Vector3((c-2)*1,(2.5-r)*1,0);
+    const to=new T.Vector3((c-2)*1,(3-r)*1,0);
     const from=new T.Vector3((Math.random()-.5)*18,(Math.random()-.5)*14,6+Math.random()*8);
     m.position.copy(from);m.userData={to,from,d:k*0.06,spin:new T.Vector3(Math.random()*6,Math.random()*6,0)};
     logo.add(m);cubes.push(m);k++;}));
