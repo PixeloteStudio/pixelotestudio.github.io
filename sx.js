@@ -150,7 +150,7 @@
     cur=i;var g=G[i];
     tabs.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
     panel.style.setProperty('--c',g.c);
-    info.classList.remove('sw');void info.offsetWidth;info.classList.add('sw');
+    info.classList.remove('gswap');void info.offsetWidth;info.classList.add('gswap');
     info.querySelector('.gq').textContent='¿Tienes '+g.a+'? Mira esto';
     info.querySelector('.gt').textContent=g.t;
     info.querySelector('.gl').innerHTML=g.l.map(function(x){return '<li>'+x+'</li>'}).join('');

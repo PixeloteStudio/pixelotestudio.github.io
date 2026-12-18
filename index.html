@@ -472,10 +472,10 @@ h2[data-split]{translate:0 var(--py,0px);transition:translate .2s linear}
 .gbtn{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .gdemo{color:#f4ecdc;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(212,175,55,.5);padding-bottom:2px}
 .gdemo:hover{color:#f7dc8d}
-.ginfo.sw{animation:gIn .5s var(--ease) both}
+.ginfo.gswap{animation:gIn .5s var(--ease) both}
 @keyframes gIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (max-width:860px){.gpanel{grid-template-columns:1fr;gap:30px;padding:22px}.gphone{max-width:320px;width:100%;margin:0 auto}.gtabs{flex-wrap:nowrap;overflow-x:auto;margin:26px -4px 22px;padding:4px;scrollbar-width:none}.gtabs::-webkit-scrollbar{display:none}.gtabs button{flex:none}}
-@media (prefers-reduced-motion:reduce){.gphone .ph{transform:none}.ginfo.sw{animation:none}}
+@media (prefers-reduced-motion:reduce){.gphone .ph{transform:none}.ginfo.gswap{animation:none}}
 
 /* ===== modo ligero para celular ===== */
 html.lite *,html.lite *::before,html.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
