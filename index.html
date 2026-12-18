@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="motion.css">
 <style>
-:root{color-scheme:dark;--bg0:#050404;--ink:#f4ecdc;--soft:#a89e8a;--card:rgba(255,248,230,.045);--line:rgba(214,178,94,.17);--acc:#d4af37;--acc2:#f7e3a1;--gold:linear-gradient(135deg,#fbeec0 0%,#d4af37 38%,#a67c1b 64%,#f3d98b 100%);--bgA:#7a5714;--bgB:#2e2008;--bgC:#140e05;--dot:#e9cd7f;--glass:rgba(8,7,5,.62);--on:#140f05}
+:root{color-scheme:dark;--bg0:#050404;--ink:#f4ecdc;--soft:#a89e8a;--card:rgba(255,248,230,.045);--line:rgba(214,178,94,.17);--acc:#d4af37;--acc2:#f7e3a1;--gold:linear-gradient(135deg,#fbeec0 0%,#d4af37 38%,#a67c1b 64%,#f3d98b 100%);--bgA:#7a5714;--bgB:#2b1a66;--bgC:#0a4a3a;--dot:#e9cd7f;--glass:rgba(8,7,5,.62);--on:#140f05}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
@@ -321,6 +321,122 @@ footer .fl b{letter-spacing:.3em;font-weight:600;background:var(--gold);-webkit-
 }
 @media (prefers-reduced-motion:reduce){#intro,#glow{display:none}}
 
+/* ===== colores joya junto al dorado ===== */
+:root{--em:#3fe0a4;--sa:#6aa6ff;--am:#b997ff;--ru:#ff6b88;--iri:linear-gradient(100deg,#f7dc8d 0%,#ffa6b6 22%,#c6a8ff 42%,#8fd4ff 62%,#86f0c8 80%,#f7dc8d 100%)}
+h1 .gtext{background:var(--iri);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sxIri 9s linear infinite}
+@keyframes sxIri{to{background-position:220% 0}}
+/* cada servicio con su joya */
+#servicios .svc .card:nth-child(1){--c:var(--em)}#servicios .svc .card:nth-child(2){--c:var(--sa)}#servicios .svc .card:nth-child(3){--c:var(--am)}#servicios .svc .card:nth-child(4){--c:var(--ru)}
+#grandes .svc .card:nth-child(1){--c:var(--sa)}#grandes .svc .card:nth-child(2){--c:var(--am)}
+.svc .card{background:linear-gradient(90deg,transparent,var(--c,#d4af37),transparent) top center/62% 1px no-repeat,radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,var(--c,#d4af37) 13%,transparent),transparent 60%),linear-gradient(155deg,rgba(255,250,235,.075),rgba(255,250,235,.02) 42%,rgba(212,175,55,.03))}
+.svc .card:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,#d4af37) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.12),0 44px 90px -44px #000,0 0 80px -30px color-mix(in srgb,var(--c,#d4af37) 70%,transparent)}
+.svc .card:nth-child(n) .icon{background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c,#d4af37) 38%,transparent),color-mix(in srgb,var(--c,#d4af37) 8%,transparent));color:var(--c,#e9c766);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,#d4af37) 50%,transparent),0 14px 34px -16px var(--c,#d4af37)}
+/* títulos pequeños de sección con color */
+#servicios .kicker{color:var(--em)}#grandes .kicker{color:var(--sa)}#trabajos .kicker{color:var(--ru)}#todo .kicker{color:#f3d98b}#cotiza .kicker{color:var(--am)}#preguntas .kicker{color:var(--sa)}
+.kicker::before{background:linear-gradient(90deg,transparent,currentColor)}
+/* chips del 3D */
+.chip .ic.g{background:linear-gradient(135deg,#a6ffd8,var(--em));color:#06281b}
+.chip .ic.y{background:linear-gradient(135deg,#cfe2ff,var(--sa));color:#0b1b3a;box-shadow:none}
+/* halo del 3D con destellos de color */
+.stage::before{background:radial-gradient(circle at 28% 30%,rgba(106,166,255,.2),transparent 48%),radial-gradient(circle at 74% 68%,rgba(185,151,255,.18),transparent 48%),radial-gradient(circle at 70% 22%,rgba(63,224,164,.12),transparent 40%),radial-gradient(circle,rgba(212,175,55,.22),rgba(212,175,55,.05) 45%,transparent 70%)}
+/* cinta */
+.mq span:nth-child(4n+2)::after{background:var(--em)}.mq span:nth-child(4n+3)::after{background:var(--sa)}.mq span:nth-child(4n)::after{background:var(--ru)}
+/* pasos */
+.steps .step:nth-of-type(1) .n{background:var(--gold);color:#140f05;box-shadow:0 18px 34px -16px rgba(212,175,55,.75)}
+.steps .step:nth-of-type(2) .n{background:linear-gradient(135deg,#b4ffe0,var(--em));color:#06281b;box-shadow:0 18px 34px -16px var(--em)}
+.steps .step:nth-of-type(3) .n{background:linear-gradient(135deg,#d6e6ff,var(--sa));color:#0b1b3a;box-shadow:0 18px 34px -16px var(--sa)}
+.steps .step:nth-of-type(4) .n{background:linear-gradient(135deg,#ecdfff,var(--am));color:#1f0f3d;box-shadow:0 18px 34px -16px var(--am)}
+/* líneas entre secciones */
+main>section+section::before,section+section::before{background:linear-gradient(90deg,transparent,rgba(63,224,164,.35),rgba(212,175,55,.5),rgba(185,151,255,.35),transparent)}
+/* redes con sus colores al pasar el mouse */
+.soc a[aria-label$="Instagram"]:hover{background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5);color:#fff;box-shadow:0 14px 30px -12px #d62976}
+.soc a[aria-label$="Facebook"]:hover{background:#1877f2;color:#fff;box-shadow:0 14px 30px -12px #1877f2}
+.soc a[aria-label$="TikTok"]:hover{background:linear-gradient(135deg,#25f4ee,#111 48%,#111 52%,#fe2c55);color:#fff;box-shadow:0 14px 30px -12px #fe2c55}
+/* ===== asistente Seyatix ===== */
+#sxa{position:fixed;right:20px;bottom:20px;z-index:60;font-family:inherit}
+#sxa .fab{position:relative;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--gold);color:#140f05;box-shadow:0 18px 40px -14px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .35s var(--spring)}
+#sxa .fab:hover{transform:scale(1.07)}
+#sxa .fab::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from var(--ga,0deg),var(--em),var(--sa),var(--am),var(--ru),#f7dc8d,var(--em));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));animation:pxGa 5s linear infinite}
+#sxa .fab .dot{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:var(--em);box-shadow:0 0 0 3px #050404}
+#sxa .hint{position:absolute;right:74px;bottom:12px;white-space:nowrap;padding:10px 14px;border-radius:14px;background:rgba(10,9,6,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(212,175,55,.3);color:#f4ecdc;font-size:14px;font-weight:600;opacity:0;transform:translateX(8px);transition:.5s var(--ease);pointer-events:none}
+#sxa.hinted .hint{opacity:1;transform:none}
+#sxa.open .hint,#sxa.open .fab .dot{display:none}
+#sxa .panel{position:absolute;right:0;bottom:78px;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,rgba(28,23,14,.9),rgba(8,7,5,.94));backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(212,175,55,.3),0 40px 90px -30px #000;opacity:0;transform:translateY(16px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .35s var(--ease),transform .45s var(--spring)}
+#sxa.open .panel{opacity:1;transform:none;pointer-events:auto}
+#sxa .hd{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-bottom:1px solid rgba(212,175,55,.16)}
+#sxa .hd svg.lg{width:36px;height:36px;flex:none}
+#sxa .hd b{display:block;color:#f4ecdc;font-size:15px}
+#sxa .hd small{color:var(--em);font-size:12.5px;font-weight:600}
+#sxa .hd button{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,248,230,.06);color:#d9cfbb;font-size:20px;line-height:1}
+#sxa .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+#sxa .m{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.45;animation:sxM .4s var(--ease) both}
+#sxa .m.bot{align-self:flex-start;background:rgba(255,248,230,.06);color:#efe6d2;border-bottom-left-radius:6px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.14)}
+#sxa .m.me{align-self:flex-end;background:var(--gold);color:#140f05;font-weight:600;border-bottom-right-radius:6px}
+#sxa .m b{color:#f7dc8d}
+#sxa .rec{align-self:stretch;max-width:100%;padding:16px;border-radius:18px;background:radial-gradient(120% 80% at 0 0,color-mix(in srgb,var(--c,#d4af37) 20%,transparent),transparent 60%),rgba(255,248,230,.04);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,#d4af37) 50%,transparent);animation:sxM .45s var(--ease) both}
+#sxa .rec .t{font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:600;color:#f4ecdc}
+#sxa .rec .p{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:700;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 8px}
+#sxa .rec ul{margin:0;padding-left:18px;color:#c9bfa9;font-size:13.5px;line-height:1.5}
+#sxa .rec .why{margin-top:8px;color:var(--c,#e9c766);font-size:13px;font-weight:600}
+#sxa .opts{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+#sxa .opts button,#sxa .opts a{border:0;cursor:pointer;text-decoration:none;padding:9px 13px;border-radius:999px;font:600 13.5px/1.2 inherit;font-family:inherit;color:#f4ecdc;background:rgba(255,248,230,.05);box-shadow:inset 0 0 0 1px rgba(212,175,55,.35);transition:background .25s,transform .25s var(--spring),color .25s}
+#sxa .opts button:hover,#sxa .opts a:hover{background:rgba(212,175,55,.16);transform:translateY(-2px)}
+#sxa .opts .pri{background:var(--gold);color:#140f05;box-shadow:none}
+#sxa .opts .pri:hover{background:var(--gold);filter:brightness(1.08)}
+#sxa form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(212,175,55,.16)}
+#sxa input{flex:1;min-width:0;border:0;outline:0;border-radius:999px;padding:12px 16px;background:rgba(255,248,230,.06);color:#f4ecdc;font:500 14.5px inherit;font-family:inherit;box-shadow:inset 0 0 0 1px rgba(212,175,55,.2)}
+#sxa input:focus{box-shadow:inset 0 0 0 1px #d4af37}
+#sxa input::placeholder{color:#8f8571}
+#sxa form button{width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;background:var(--gold);color:#140f05;display:grid;place-items:center}
+#sxa .typing{display:flex;gap:5px;padding:14px 16px}
+#sxa .typing i{width:7px;height:7px;border-radius:50%;background:#e9c766;animation:sxT 1s infinite}
+#sxa .typing i:nth-child(2){animation-delay:.15s;background:var(--sa)}#sxa .typing i:nth-child(3){animation-delay:.3s;background:var(--em)}
+@keyframes sxM{from{opacity:0;transform:translateY(8px)}}
+@keyframes sxT{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@media (max-width:560px){#sxa{right:14px;bottom:14px}#sxa .fab{width:56px;height:56px}#sxa .panel{bottom:70px;height:min(540px,calc(100vh - 100px))}#sxa .hint{display:none}}
+@media (prefers-reduced-motion:reduce){h1 .gtext{animation:none}#sxa .fab::before{animation:none}}
+
+#sxa .hd .lg{width:36px;height:36px;flex:none;border-radius:10px}
+/* ===== profundidad: capas que flotan a distintas velocidades ===== */
+header.hero,.band-mq,footer{position:relative;z-index:1}section{z-index:1}
+.depth{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.depth i{position:absolute;left:var(--x);top:0;width:var(--s);height:var(--s);will-change:transform;opacity:var(--o,.55);filter:blur(var(--b,0px))}
+.depth i.orb{border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 22%),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 70%,transparent),color-mix(in srgb,var(--c) 18%,transparent) 62%,transparent 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
+.depth i.px{border-radius:22%;background:linear-gradient(145deg,#fbeec0,#d4af37 45%,#6e5110);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 20px 40px -18px rgba(0,0,0,.9);transform-origin:center}
+.depth i.ring{border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 65%,transparent),0 0 40px -10px var(--c)}
+h2[data-split]{translate:0 var(--py,0px);transition:translate .2s linear}
+/* tarjetas con capas que salen al inclinarlas */
+.svc .card[data-tilt]{transform-style:preserve-3d}
+.svc .card[data-tilt]>.icon{translate:0 0 46px}
+.svc .card[data-tilt]>h3{translate:0 0 30px}
+.svc .card[data-tilt]>.price{translate:0 0 38px}
+.faq .card,.step{transition:transform .5s var(--spring)}
+.step:hover{transform:perspective(700px) translateZ(30px) rotateX(6deg)}
+/* ===== reels de muestra ===== */
+#reels .wrap{overflow:visible}
+.rbox{position:relative;margin-top:26px}
+.rtrack{position:relative;display:flex;gap:30px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:40px calc(50% - 165px) 34px;perspective:1500px;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.rtrack::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 330px;scroll-snap-align:center;transform-style:preserve-3d;will-change:transform;cursor:pointer;transition:opacity .3s}
+.rcard .ph{position:relative;aspect-ratio:9/16;border-radius:42px;padding:11px;background:linear-gradient(150deg,#3a3120,#0b0906 55%,#2a2216);box-shadow:inset 0 0 0 1.5px rgba(212,175,55,.5),inset 0 2px 0 rgba(255,255,255,.15),0 60px 90px -40px #000,0 0 90px -34px var(--c)}
+.rcard .ph::before{content:"";position:absolute;top:20px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#050404;z-index:2}
+.rcard video{width:100%;height:100%;display:block;object-fit:cover;border-radius:32px;background:#000}
+.rcard .snd{position:absolute;right:22px;bottom:22px;z-index:3;display:flex;align-items:center;gap:7px;border:0;cursor:pointer;padding:10px 14px;border-radius:999px;background:rgba(8,7,5,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f4ecdc;font:700 13px/1 inherit;font-family:inherit;box-shadow:inset 0 0 0 1px rgba(212,175,55,.45);opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
+.rcard.on .snd{opacity:1;transform:none}
+.rcard .snd .x{display:none}.rcard .snd.muted .x{display:inline}.rcard .snd.muted .w{display:none}
+.rcard .cap{margin-top:18px;text-align:center}
+.rcard .tag{display:inline-block;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.rcard .cap b{display:block;margin-top:10px;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:21px;color:var(--ink)}
+.rcard .cap small{display:block;margin-top:4px;color:var(--soft);font-size:14px}
+.rcard .new{position:absolute;top:-12px;left:-10px;z-index:4;padding:7px 12px;border-radius:999px;background:var(--gold);color:#140f05;font-weight:900;font-size:12px;letter-spacing:1px;box-shadow:0 12px 24px -10px rgba(212,175,55,.8)}
+.rnav{position:absolute;top:calc(50% - 60px);z-index:5;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#140f05;background:var(--gold);box-shadow:0 16px 30px -12px rgba(212,175,55,.8);transition:transform .3s var(--spring)}
+.rnav:hover{transform:scale(1.1)}.rnav.p{left:max(8px,calc(50% - 300px))}.rnav.n{right:max(8px,calc(50% - 300px))}
+.rdots{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.rdots button{width:10px;height:10px;border-radius:99px;border:0;padding:0;cursor:pointer;background:rgba(244,236,220,.25);transition:width .35s var(--spring),background .3s}
+.rdots button.on{width:30px;background:var(--gold)}
+.rnote{text-align:center;color:var(--soft);margin:18px auto 0;max-width:560px}
+@media (max-width:640px){.rtrack{padding-inline:calc(50% - 37vw);gap:18px}.rcard{flex-basis:74vw}.rnav{display:none}}
+@media (prefers-reduced-motion:reduce){.depth{display:none}.rcard{transform:none!important}h2[data-split]{translate:none}}
 </style>
 </head>
 <body data-bg="studio">
@@ -329,9 +445,20 @@ footer .fl b{letter-spacing:.3em;font-weight:600;background:var(--gold);-webkit-
 <div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Seyatix, inicio"><svg class="sx" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><defs><radialGradient id="sxg" cx="30%" cy="20%" r="95%"><stop offset="0" stop-color="#211a0e"/><stop offset="1" stop-color="#050404"/></radialGradient><linearGradient id="sxp" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbeec0"/><stop offset=".42" stop-color="#d4af37"/><stop offset=".7" stop-color="#a67c1b"/><stop offset="1" stop-color="#f3d98b"/></linearGradient></defs><rect width="160" height="160" rx="36" fill="url(#sxg)"/><rect x="2.5" y="2.5" width="155" height="155" rx="34" fill="none" stroke="url(#sxp)" stroke-width="2.5" opacity=".85"/><rect x="57.5" y="14" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="72.5" y="14" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="87.5" y="14" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="42.5" y="29" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="42.5" y="44" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="42.5" y="59" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="57.5" y="74" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="72.5" y="74" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="87.5" y="74" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="102.5" y="89" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="102.5" y="104" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="102.5" y="119" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="42.5" y="134" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="57.5" y="134" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="72.5" y="134" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="87.5" y="134" width="12" height="12" rx="2.2" fill="url(#sxp)"/><rect x="102.5" y="29" width="12" height="12" rx="1.5" fill="#fff6dc" transform="rotate(45 108.5 35)"/></svg><span class="wm">SEYATIX</span></a>
-  <div class="links"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="demos/">Demos</a><a href="#cotiza">Cotiza</a><a href="#preguntas">Preguntas</a></div>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#reels">Reels</a><a href="demos/">Demos</a><a href="#cotiza">Cotiza</a><a href="#preguntas">Preguntas</a></div>
   <a class="btn sm mag rip" href="https://wa.me/522721724890?text=Hola%20Seyatix%2C%20quiero%20informaci%C3%B3n">WhatsApp</a>
 </div></nav>
+
+<div class="depth" aria-hidden="true">
+  <i class="orb" style="--x:6%;--y:.18;--s:120px;--d:.35;--c:#6aa6ff;--o:.5;--b:2px"></i>
+  <i class="px" style="--x:88%;--y:.12;--s:26px;--d:.7;--o:.7"></i>
+  <i class="ring" style="--x:78%;--y:.55;--s:90px;--d:.22;--c:#b997ff;--o:.45;--b:1px"></i>
+  <i class="orb" style="--x:92%;--y:.82;--s:70px;--d:.55;--c:#3fe0a4;--o:.45"></i>
+  <i class="px" style="--x:14%;--y:.68;--s:16px;--d:.9;--o:.6"></i>
+  <i class="orb" style="--x:46%;--y:.95;--s:200px;--d:.12;--c:#d4af37;--o:.22;--b:6px"></i>
+  <i class="px" style="--x:60%;--y:.3;--s:12px;--d:.45;--o:.45;--b:1px"></i>
+  <i class="ring" style="--x:24%;--y:.4;--s:44px;--d:.6;--c:#ff6b88;--o:.4"></i>
+</div>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
@@ -432,6 +559,43 @@ footer .fl b{letter-spacing:.3em;font-weight:600;background:var(--gold);-webkit-
     </a>
   </div>
   <div style="text-align:center;margin-top:34px"><a class="btn mag rip shine rv" href="demos/">Ver las 9 demos</a><p style="color:var(--soft);margin:12px 0 0">Cafetería, restaurante, florería, barbería, gimnasio, hotel y más.</p></div>
+</div></section>
+
+<section id="reels"><div class="wrap">
+  <div class="kicker rv">Reels de muestra</div>
+  <h2 data-split>Así hacemos los reels</h2>
+  <p class="lead rv">Cinco ejemplos para distintos negocios, con humor que la gente comparte y un cierre que vende. Son muestras: el tuyo lo hacemos con tu marca y tu negocio.</p>
+</div>
+  <div class="rbox">
+    <button class="rnav p" type="button" aria-label="Reel anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="rtrack" aria-label="Reels de muestra">
+    <article class="rcard" style="--c:var(--sa)" data-n="cafeteria">
+      <div class="ph"><video src="reels/cafeteria.mp4" poster="reels/cafeteria.jpg" muted loop playsinline preload="none" aria-label="Reel de muestra para cafetería: Mi primera vez en una cafetería elegante"></video><button class="snd muted" type="button" aria-label="Activar sonido"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sonido</span></button></div>
+      <div class="cap"><span class="tag">Cafetería</span><b>Mi primera vez en una cafetería elegante</b><small>Vende: menú QR</small></div>
+    </article>
+    <article class="rcard" style="--c:var(--ru)" data-n="restaurante">
+      <div class="ph"><video src="reels/restaurante.mp4" poster="reels/restaurante.jpg" muted loop playsinline preload="none" aria-label="Reel de muestra para restaurante: El clásico “ya mero”"></video><button class="snd muted" type="button" aria-label="Activar sonido"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sonido</span></button></div>
+      <div class="cap"><span class="tag">Restaurante</span><b>El clásico “ya mero”</b><small>Vende: orden en vivo</small></div>
+    </article>
+    <article class="rcard" style="--c:var(--am)" data-n="floreria"><span class="new">NUEVO</span>
+      <div class="ph"><video src="reels/floreria.mp4" poster="reels/floreria.jpg" muted loop playsinline preload="none" aria-label="Reel de muestra para florería: Cuando olvidas el aniversario"></video><button class="snd muted" type="button" aria-label="Activar sonido"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sonido</span></button></div>
+      <div class="cap"><span class="tag">Florería</span><b>Cuando olvidas el aniversario</b><small>Vende: catálogo y pedidos</small></div>
+    </article>
+    <article class="rcard" style="--c:#f3d98b" data-n="barberia">
+      <div class="ph"><video src="reels/barberia.mp4" poster="reels/barberia.jpg" muted loop playsinline preload="none" aria-label="Reel de muestra para barbería: Nomás un despuntadito"></video><button class="snd muted" type="button" aria-label="Activar sonido"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sonido</span></button></div>
+      <div class="cap"><span class="tag">Barbería</span><b>Nomás un despuntadito</b><small>Vende: citas en línea</small></div>
+    </article>
+    <article class="rcard" style="--c:var(--em)" data-n="gym">
+      <div class="ph"><video src="reels/gym.mp4" poster="reels/gym.jpg" muted loop playsinline preload="none" aria-label="Reel de muestra para gimnasio: Este año sí"></video><button class="snd muted" type="button" aria-label="Activar sonido"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sonido</span></button></div>
+      <div class="cap"><span class="tag">Gimnasio</span><b>Este año sí</b><small>Vende: racha y recordatorios</small></div>
+    </article>
+    </div>
+    <button class="rnav n" type="button" aria-label="Reel siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="rdots" role="tablist" aria-label="Elegir reel"></div>
+  </div>
+<div class="wrap">
+  <p class="rnote">Desliza para ver los cinco. Toca “Sonido” para escucharlo.</p>
+  <div style="text-align:center;margin-top:22px"><a class="btn mag rip shine rv" href="https://wa.me/522721724890?text=Hola%20Seyatix%2C%20vi%20los%20reels%20de%20muestra%20y%20quiero%20uno%20para%20mi%20negocio">Quiero un reel así</a></div>
 </div></section>
 
 <section class="combo" id="todo"><div class="wrap">
@@ -535,5 +699,16 @@ footer .fl b{letter-spacing:.3em;font-weight:600;background:var(--gold);-webkit-
   if(window.PX&&window.THREE){PX.mount(document.getElementById('c3d'),PX.logoScene);}
 })();
 </script>
+<div id="sxa">
+  <span class="hint">¿Qué necesita tu negocio? Te ayudo</span>
+  <div class="panel" role="dialog" aria-label="Asistente Seyatix" aria-modal="false">
+    <div class="hd"><img class="lg" src="img/logo.svg" alt="" width="36" height="36"><div><b>Asistente Seyatix</b><small>Te ayudo a elegir y cotizar</small></div><button type="button" class="x" aria-label="Cerrar">×</button></div>
+    <div class="msgs" aria-live="polite"></div>
+    <div class="opts"></div>
+    <form autocomplete="off"><input type="text" maxlength="200" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta"><button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  </div>
+  <button class="fab" type="button" aria-label="Abrir el asistente de Seyatix" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><span class="dot"></span></button>
+</div>
+<script src="sx.js"></script>
 </body>
 </html>
