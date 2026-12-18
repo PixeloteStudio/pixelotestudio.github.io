@@ -20,15 +20,15 @@ function castAll(o){o.traverse(m=>{if(m.isMesh&&!(m.material&&m.material.isShado
 PX.logoScene=function(T){
   const scene=new T.Scene();
   const cam=new T.PerspectiveCamera(32,1,0.1,100);cam.position.set(0,0,17);
-  scene.add(new T.HemisphereLight(0xffffff,0x5a0a12,0.35));
-  const key=shadowLight(T,4,9,8,1.6,7);scene.add(key);
-  const rim=new T.PointLight(0xf2b134,0.9,40);rim.position.set(-6,-4,6);scene.add(rim);
+  scene.add(new T.HemisphereLight(0xfff4dc,0x2a1d08,0.4));
+  const key=shadowLight(T,4,9,8,1.7,7);key.color.set(0xfff1d6);scene.add(key);
+  const rim=new T.PointLight(0xf7d98a,1.3,40);rim.position.set(-6,-4,6);scene.add(rim);
   const root=new T.Group();scene.add(root);
   const logo=new T.Group();root.add(logo);
   const P=["01112","10000","10000","01110","00001","00001","11110"];
   const box=rcube(T,0.9,0.62,0.12);
-  const white=gloss(T,{color:0xf6f3f0,roughness:0.32});
-  const gold=gloss(T,{color:0xf2b134,metalness:0.75,roughness:0.28});
+  const white=gloss(T,{color:0xd9b44a,metalness:0.92,roughness:0.2,clearcoatRoughness:0.05});
+  const gold=gloss(T,{color:0xfff1c9,metalness:0.35,roughness:0.12,emissive:0x3a2a08});
   const cubes=[];let k=0;
   P.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='0')return;
     const m=new T.Mesh(box,v==='2'?gold:white);
@@ -37,7 +37,7 @@ PX.logoScene=function(T){
     m.position.copy(from);m.userData={to,from,d:k*0.06,spin:new T.Vector3(Math.random()*6,Math.random()*6,0)};
     logo.add(m);cubes.push(m);k++;}));
   root.add(ground(T,-4.2,40,0.28));
-  const bits=[];const mats=[gloss(T,{color:0x8e0f1b}),gold,white];
+  const bits=[];const mats=[gloss(T,{color:0x0e0b07,metalness:0.6,roughness:0.15}),gold,white];
   for(let i=0;i<22;i++){const s=0.18+Math.random()*0.32;const m=new T.Mesh(box,mats[i%3]);m.scale.setScalar(s/0.9);
     const a=Math.random()*Math.PI*2,rad=4.2+Math.random()*2.6;
     m.userData={a,rad,y:(Math.random()-.5)*7,sp:0.12+Math.random()*0.25,ph:Math.random()*6};root.add(m);bits.push(m);}
