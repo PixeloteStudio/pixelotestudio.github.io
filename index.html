@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="motion.css">
 <style>
-:root{color-scheme:dark;--bg0:#050404;--ink:#f4ecdc;--soft:#a89e8a;--card:rgba(255,248,230,.045);--line:rgba(214,178,94,.17);--acc:#d4af37;--acc2:#f7e3a1;--gold:linear-gradient(135deg,#fbeec0 0%,#d4af37 38%,#a67c1b 64%,#f3d98b 100%);--bgA:#a87a1e;--bgB:#5c4012;--bgC:#2a1d0a;--dot:#e9cd7f;--glass:rgba(8,7,5,.62);--on:#140f05}
+:root{color-scheme:dark;--bg0:#050404;--ink:#f4ecdc;--soft:#a89e8a;--card:rgba(255,248,230,.045);--line:rgba(214,178,94,.17);--acc:#d4af37;--acc2:#f7e3a1;--gold:linear-gradient(135deg,#fbeec0 0%,#d4af37 38%,#a67c1b 64%,#f3d98b 100%);--bgA:#7a5714;--bgB:#2e2008;--bgC:#140e05;--dot:#e9cd7f;--glass:rgba(8,7,5,.62);--on:#140f05}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
@@ -216,7 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 ::selection{background:#d4af37;color:#140f05}
 body{background:#050404;font-weight:500}
 h1,h2,.svc h3,.wcard h3,.total .t1,.big{font-family:"Playfair Display",Georgia,serif}
-h1{font-weight:600;font-size:clamp(42px,6.3vw,86px);line-height:1.03;letter-spacing:-1.5px}
+h1{font-weight:600;font-size:clamp(40px,5.5vw,76px);line-height:1.03;letter-spacing:-1.5px}
 h1 .gtext{font-style:italic;font-weight:700}
 h2{font-weight:600;letter-spacing:-1px;line-height:1.06}
 .svc h3,.wcard h3{font-weight:600;letter-spacing:-.2px}
@@ -520,7 +520,7 @@ footer .fl b{letter-spacing:.3em;font-weight:600;background:var(--gold);-webkit-
   const P={presencia:[4500,8500],completa:[9000,18000],app:[15000,40000],reels:[3500,7500]};
   const N={presencia:'Paquete Presencia',completa:'Web de Negocio Completa',app:'App Web a medida',reels:'Paquete Reels'};
   let shown=4500;
-  function anim(to){const from=shown,st=performance.now();shown=to;const f=n=>{const k=Math.min(1,(n-st)/500),e=1-Math.pow(1-k,3);q1.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+  function anim(to){const from=shown,st=performance.now();shown=to;const f=n=>{const k=Math.max(0,Math.min(1,(n-st)/500)),e=1-Math.pow(1-k,3);q1.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
   function calc(){const on={};ins.forEach(i=>on[i.dataset.k]=i.checked);
     let lo=0,hi=0;['presencia','completa','app'].forEach(k=>{if(on[k]){lo+=P[k][0];hi+=P[k][1];}});
     const plus=on.app?'+':'',r=on.reels?fmt(3500)+' – '+fmt(7500):'$0';

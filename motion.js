@@ -76,7 +76,7 @@ M.split=function(root){
 /* ---------- revelados, contadores, dibujos ---------- */
 let io=null;
 function count(el){const to=parseFloat(el.dataset.count),dur=1400,pre=el.dataset.pre||'',suf=el.dataset.suf||'',dec=+(el.dataset.dec||0),st=performance.now();
-  const f=n=>{const k=Math.min(1,(n-st)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+(to*e).toLocaleString('es-MX',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+  const f=n=>{const k=Math.max(0,Math.min(1,(n-st)/dur)),e=1-Math.pow(1-k,3);el.textContent=pre+(to*e).toLocaleString('es-MX',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
 M.observe=function(root){
   const r=root||document;
   r.querySelectorAll('[data-stagger]').forEach(p=>{[...p.children].forEach((c,i)=>{if(!c.classList.contains('rv')){c.classList.add('rv');if(p.dataset.stagger)c.dataset.rv=c.dataset.rv||p.dataset.stagger;}c.style.setProperty('--d',i);});});

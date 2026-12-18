@@ -27,7 +27,7 @@ PX.logoScene=function(T){
   const logo=new T.Group();root.add(logo);
   const P=["01112","10000","10000","01110","00001","00001","11110"];
   const box=rcube(T,0.9,0.62,0.12);
-  const white=gloss(T,{color:0xd9b44a,metalness:0.92,roughness:0.2,clearcoatRoughness:0.05});
+  const white=gloss(T,{color:0xc9a03a,metalness:0.85,roughness:0.26,clearcoatRoughness:0.05});
   const gold=gloss(T,{color:0xfff1c9,metalness:0.35,roughness:0.12,emissive:0x3a2a08});
   const cubes=[];let k=0;
   P.forEach((row,r)=>[...row].forEach((v,c)=>{if(v==='0')return;
